@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 
-//op4 handiger om interface te gebruiken in plaats van direct in de controller en dat makkelijk los koppelen van service
 
 
 // Add services to the container.
@@ -39,8 +38,10 @@ using (var scope = app.Services.CreateScope())
 
 
 
-app.UseHttpsRedirection();
-
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
