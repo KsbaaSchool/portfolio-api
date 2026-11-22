@@ -17,6 +17,8 @@ builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<BlogpostService>();
 builder.Services.AddDbContext<PortfolioDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<PortfolioDbContext>();
 

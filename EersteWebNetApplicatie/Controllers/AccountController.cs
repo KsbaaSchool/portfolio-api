@@ -7,6 +7,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using EersteWebNetApplicatie.DTOs;
+using System.Net;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace EersteWebNetApplicatie.Controllers
@@ -32,6 +34,40 @@ namespace EersteWebNetApplicatie.Controllers
         }
 
 
+
+        [Authorize]
+        [HttpPost("signout")]
+        public async Task<ActionResult> Signout()
+        {
+            await signinmangaer.SignOutAsync();
+
+                return Ok();
+
+        }
+
+
+            [Authorize]
+        [HttpGet("check_Account")]
+        public async Task<ActionResult> GetAccount() {
+
+            IdentityUser? user = await userManager.GetUserAsync(User);
+
+
+            if (user == null){
+
+                return NotFound();
+            } else {
+
+                String? email = user.Email;
+
+                IList<string> usersrol = await userManager.GetRolesAsync(user);
+        
+                return Ok(new { email, usersrol});
+            }
+        }
+
+
+
             [HttpPost("register")]
         public async Task<ActionResult> Register(RegisterDTO dto)
         {
@@ -48,7 +84,7 @@ namespace EersteWebNetApplicatie.Controllers
             {
                 await userManager.AddToRoleAsync(user, "Gast");
                 return Ok();
-            }
+            }  
         }
 
 

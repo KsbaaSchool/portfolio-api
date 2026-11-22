@@ -304,7 +304,7 @@ var assemblies = [
       { "name": "EersteWebNetApplicatie.PortfolioDbContext", "rp": "EersteWebNetApplicatie_PortfolioDbContext.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 21, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "EersteWebNetApplicatie.Services.BlogpostService", "rp": "EersteWebNetApplicatie_BlogpostService.html", "cl": 43, "ucl": 0, "cal": 43, "tl": 132, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "EersteWebNetApplicatie.Services.ProjectService", "rp": "EersteWebNetApplicatie_ProjectService.html", "cl": 42, "ucl": 0, "cal": 42, "tl": 141, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Program", "rp": "EersteWebNetApplicatie_Program.html", "cl": 26, "ucl": 7, "cal": 33, "tl": 66, "cb": 4, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Program", "rp": "EersteWebNetApplicatie_Program.html", "cl": 26, "ucl": 7, "cal": 33, "tl": 65, "cb": 4, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
 ];
 
