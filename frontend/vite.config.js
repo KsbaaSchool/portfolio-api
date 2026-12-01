@@ -6,9 +6,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/Projects": "http://localhost:5029",
-      "/Account": "http://localhost:5029",
-      "/BlogPost": "http://localhost:5029",
+      "/api/Projects": "http://localhost:5029",
+      "/api/Account": "http://localhost:5029",
+      "/api/BlogPost": "http://localhost:5029",
     },
   },
 });

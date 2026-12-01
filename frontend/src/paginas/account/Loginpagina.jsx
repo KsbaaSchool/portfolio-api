@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
-import { ingelogdAScontext } from "../context/Gebruikerscontext";
+import { ingelogdAScontext } from "../../context/Gebruikerscontext";
 import { useNavigate } from "react-router";
-import { logIN } from "../api/account";
+import { logIN } from "../../api/account";
 
 export default function Loginpagina() {
   const { setgebruiker, checkditAccount } = useContext(ingelogdAScontext);

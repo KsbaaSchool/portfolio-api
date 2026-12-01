@@ -1,15 +1,15 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { projectenlijstcontext } from "../Home";
-import { ingelogdAScontext } from "../context/Gebruikerscontext";
-import haalreposop from "../api/projects";
+import { blogpostslijstcontext } from "../../componenten/ToonEnZoekBlogposts";
+import { ingelogdAScontext } from "../../context/Gebruikerscontext";
+import haalblogpostsop from "../../api/blogpost";
 
-function Getprojects() {
-  const [projects, setprojects] = useState([]);
+function Getblogposts() {
+  const [blogposts, setblogposts] = useState([]);
   const [errormessage, setErrormessage] = useState("");
   const [loading, setloading] = useState(true);
 
-  const opgezocht = useContext(projectenlijstcontext);
+  const opgezocht = useContext(blogpostslijstcontext);
   const { gebruiker } = useContext(ingelogdAScontext);
 
   function bestaatgebruiker() {
@@ -26,16 +26,16 @@ function Getprojects() {
   useEffect(() => {
     async function haaldereposop() {
       try {
-        let jsonlijstje = await haalreposop();
+        let jsonlijstje = await haalblogpostsop();
 
         if (jsonlijstje && jsonlijstje.length > 0) {
-          setprojects(jsonlijstje);
+          setblogposts(jsonlijstje);
         } else {
-          setErrormessage("Geen Project gevonden!");
+          setErrormessage("Geen Blogpost gevonden!");
         }
       } catch (fout) {
-        console.log("WERKT NIET MAN BRO");
-        setErrormessage("Geen Project gevonden!");
+        console.log("blogpost fetch WERKT NIET MAN BRO");
+        setErrormessage("Geen Blogpost gevonden!");
       } finally {
         setloading(false);
       }
@@ -44,14 +44,14 @@ function Getprojects() {
     haaldereposop();
   }, []);
 
-  const toonDezeProjects = projects.filter((project) =>
-    project.titel.toLowerCase().includes(opgezocht.toLowerCase()),
+  const toonDezeBlogposts = blogposts.filter((blogpost) =>
+    blogpost.titel.toLowerCase().includes(opgezocht.toLowerCase()),
   );
 
-  const projectsasList = toonDezeProjects.map((project) => (
-    <li key={project.id}>
-      <Link to={`projectdetails/${project.id}`}>
-        <b>{project.titel}</b>: &nbsp; {project.id}
+  const blogpostsasList = toonDezeBlogposts.map((blogpost) => (
+    <li key={blogpost.id}>
+      <Link to={`blogpostdetails/${blogpost.id}`}>
+        <b>{blogpost.titel}</b>: &nbsp; {blogpost.id}
       </Link>
     </li>
   ));
@@ -60,7 +60,7 @@ function Getprojects() {
     <>
       {loading && <h1 style={{ fontSize: 50 }}>AAN HET LADEN......</h1>}
 
-      <ul>{projectsasList}</ul>
+      <ul>{blogpostsasList}</ul>
       {bestaatgebruiker() && magVerwijderen() && (
         <button>VerwijderALLES</button>
       )}
@@ -68,4 +68,4 @@ function Getprojects() {
   );
 }
 
-export default Getprojects;
+export default Getblogposts;

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { haalprojectById } from "../api/projects";
+import { haalprojectById } from "../../api/projects";
 
 export default function ProjectDetails() {
   const [loading, setLoading] = useState(true);
@@ -10,7 +10,7 @@ export default function ProjectDetails() {
 
   const [project, setproject] = useState({});
 
-  async function haalById(id, setproject) {
+  async function haalById(id) {
     try {
       const project = await haalprojectById(id);
       if (project.ok) {
@@ -29,7 +29,7 @@ export default function ProjectDetails() {
   }
   useEffect(() => {
     let genegeerd = false;
-    if (!genegeerd) haalById(id, setproject);
+    if (!genegeerd) haalById(id);
 
     return () => {
       genegeerd = true;

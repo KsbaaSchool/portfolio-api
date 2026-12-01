@@ -1,10 +1,10 @@
-export default async function haalreposop() {
-  const antwoord = await fetch("/Projects");
+export default async function haalProjectenop() {
+  const antwoord = await fetch("/api/Projects");
   const jsonlijstje = await antwoord.json();
 
   return jsonlijstje;
 }
 
 export async function haalprojectById(id) {
-  return await fetch(`/Projects/${id}`);
+  return await fetch(`/api/Projects/${id}`);
 }

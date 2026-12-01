@@ -1,6 +1,6 @@
 export default async function loguit() {
   try {
-    const antwoord = await fetch("/Account/signout", {
+    const antwoord = await fetch("/api/Account/signout", {
       method: "POST",
     });
 
@@ -16,11 +16,11 @@ export default async function loguit() {
 }
 
 export async function checkAccount() {
-  return await fetch("/Account/check_Account");
+  return await fetch("/api/Account/check_Account");
 }
 
 export async function logIN(email, wachtwoord) {
-  return await fetch("/Account/login", {
+  return await fetch("/api/Account/login", {
     method: "Post",
     headers: {
       "Content-Type": "application/json",
@@ -33,7 +33,7 @@ export async function logIN(email, wachtwoord) {
 }
 
 export async function registreer(email, wachtwoord) {
-  return await fetch("/Account/register", {
+  return await fetch("/api/Account/register", {
     method: "Post",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

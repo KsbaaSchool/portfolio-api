@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ingelogdAScontext } from "../context/Gebruikerscontext";
+import { ingelogdAScontext } from "../../context/Gebruikerscontext";
 import { useNavigate } from "react-router";
 
 export default function Register() {
