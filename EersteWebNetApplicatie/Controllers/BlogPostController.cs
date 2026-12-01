@@ -9,7 +9,7 @@ namespace EersteWebNetApplicatie.Controllers
 {
 
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/[controller]")]
     public class BlogPostController : ControllerBase
     {
 

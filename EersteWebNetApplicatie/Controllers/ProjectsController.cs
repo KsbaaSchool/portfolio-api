@@ -10,7 +10,7 @@ using System.ComponentModel.DataAnnotations;
 namespace EersteWebNetApplicatie.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/[controller]")]
 
     public class ProjectsController : ControllerBase
     {
