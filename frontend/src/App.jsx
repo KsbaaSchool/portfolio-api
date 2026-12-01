@@ -1,44 +1,71 @@
-
-import {createBrowserRouter, Routes, Route, Link,
-      NavLink, createRoutesFromElements, RouterProvider } from "react-router";
-import Pagina from "./pagina"
-import Home from "./Home"
-import RoutLayout from "./RoutLayout";
-import Docentengek from "./docentengek";
-import TestLayout from "./TestLayout";
-import Studenten from  "./studenten";
-import Nietgevonden from "./Nietgevonden";
+import {
+  createBrowserRouter,
+  Routes,
+  Route,
+  Link,
+  NavLink,
+  createRoutesFromElements,
+  RouterProvider,
+} from "react-router";
+import Home from "./Home";
+import RoutLayout from "./Layouts/RoutLayout";
+import ProjectDetails from "./paginas/ProjectDetails";
+import { createContext, useContext, useEffect, useState } from "react";
+import { ingelogdAScontext } from "./context/Gebruikerscontext";
+import Register from "./paginas/Register";
+import Loginpagina from "./paginas/Loginpagina";
+import Nietgevonden from "./paginas/nietsgevonden";
+import { checkAccount } from "./api/account";
 
 const router = createBrowserRouter(
-    createRoutesFromElements(
-<Route path="/" element={<RoutLayout/>}>
+  createRoutesFromElements(
+    <Route path="/" element={<RoutLayout />}>
+      <Route index element={<Home />} />
 
-<Route index element={<Home/>} />
+      <Route path="register" element={<Register />} />
 
-<Route path="faa" element={<Pagina/>} />
+      <Route path="loginpagina" element={<Loginpagina />} />
 
-<Route path="fam" element={<TestLayout/>} >
-<Route path="docent/:id" element={<Docentengek/>}/>
-<Route path = "student" element={<Studenten/>} />
-</Route>
-<Route path = "*" element = {<Nietgevonden/>}/>
+      <Route path="projectdetails/:id" element={<ProjectDetails />} />
 
-</Route>
-
-
-    )
-) 
-
-
-function App() {
-
-return (
-
-<RouterProvider router={router} />
-
-
+      <Route path="*" element={<Nietgevonden />} />
+    </Route>,
+  ),
 );
 
+function App() {
+  const [gebruiker, setgebruiker] = useState(null);
+
+  //
+  async function checkditAccount() {
+    try {
+      const antwoord = await checkAccount();
+
+      if (antwoord.ok) {
+        const gebruikerEnRols = await antwoord.json();
+
+        setgebruiker(gebruikerEnRols);
+      } else {
+        console.log(
+          "geen gebruiker gevonden G, je moet inloggen of een account maken ",
+        );
+      }
+    } catch (error) {
+      console.log("kan niet accountcheckefetch door " + error);
+    }
+  }
+
+  useEffect(() => {
+    checkditAccount();
+  }, []);
+
+  return (
+    <ingelogdAScontext.Provider
+      value={{ gebruiker, setgebruiker, checkditAccount }}
+    >
+      <RouterProvider router={router} />
+    </ingelogdAScontext.Provider>
+  );
 }
 
-export default App
+export default App;
