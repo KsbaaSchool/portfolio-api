@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ingelogdAScontext } from "../../context/Gebruikerscontext";
 import { useNavigate } from "react-router";
+import { registreer } from "../../api/account";
 
 export default function Register() {
   const [eersteWW, setEersteWW] = useState("");
@@ -23,7 +24,7 @@ export default function Register() {
       setloading(true);
       try {
         console.log("ik ben in de try en gefetchefd");
-        const antwoord = await regitreer(formdata.get("email"), ww1);
+        const antwoord = await registreer(formdata.get("email"), ww1);
         setloading(false);
 
         if (antwoord.status == 400) {
@@ -38,7 +39,8 @@ export default function Register() {
           navigate("/loginpagina");
         }
       } catch (error) {
-        setErrormessage(error);
+        console.log("in de catch vriend");
+        setErrormessage(error.name);
       }
     } else {
       setKomenNietOvereen(true);
@@ -54,13 +56,13 @@ export default function Register() {
         <input type="email" id="email" name="email"></input>
         <br />
         <label htmlFor="wachtwoord"> tik een wachtwoord in</label> <br />
-        <input type="password" id="wachtwoord" name="eersteWW"></input> <br />
+        <input type="password" id="wachtwoord1" name="eersteWW"></input> <br />
         <label htmlFor="wachtwoord">
           {" "}
           tik nog een keer je wachtwoord in
         </label>{" "}
         <br />
-        <input type="password" id="wachtwoord" name="tweedeWW"></input>
+        <input type="password" id="wachtwoord2" name="tweedeWW"></input>
         <br />
         <b style={{ color: "red" }}>{errormessage}</b>
         <br></br>

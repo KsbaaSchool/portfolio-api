@@ -8,3 +8,23 @@ export default async function haalProjectenop() {
 export async function haalprojectById(id) {
   return await fetch(`/api/Projects/${id}`);
 }
+
+export async function maakProject(
+  titel,
+  beschrijving,
+  categorie,
+  githuburl,
+  datum,
+) {
+  return await fetch(`/api/Projects`, {
+    method: "Post",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      titel: titel,
+      beschrijving: beschrijving,
+      Categorie: categorie,
+      GitHubUrl: githuburl,
+      Datum: datum,
+    }),
+  });
+}

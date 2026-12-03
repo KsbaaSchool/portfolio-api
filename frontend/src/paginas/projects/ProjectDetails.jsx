@@ -10,26 +10,28 @@ export default function ProjectDetails() {
 
   const [project, setproject] = useState({});
 
-  async function haalById(id) {
-    try {
-      const project = await haalprojectById(id);
-      if (project.ok) {
-        const projectje = await project.json();
-
-        setproject(projectje);
-      } else {
-        setErrormessage("Geen Project gevonden!");
-      }
-    } catch (error) {
-      console.log(error + " DAAROM WERKT NIET");
-      setErrormessage("kon geen project ophalen");
-    } finally {
-      setLoading(false);
-    }
-  }
   useEffect(() => {
     let genegeerd = false;
-    if (!genegeerd) haalById(id);
+
+    async function haalById(id) {
+      try {
+        const project = await haalprojectById(id);
+        if (project.ok) {
+          const projectje = await project.json();
+
+          if (!genegeerd) setproject(projectje);
+        } else {
+          setErrormessage("Geen Project gevonden!");
+        }
+      } catch (error) {
+        console.log(error + " DAAROM WERKT NIET");
+        setErrormessage("kon geen project ophalen");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    haalById(id);
 
     return () => {
       genegeerd = true;

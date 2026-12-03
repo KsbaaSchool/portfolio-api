@@ -14,6 +14,8 @@ export default function RoutLayout() {
           <NavLink to="/">Homepje </NavLink>
           {!gebruiker && <NavLink to="loginpagina">Login</NavLink>}
 
+          <NavLink to="/maakproject"> Maak Project Aan</NavLink>
+          <NavLink to="/maakBlogpost"> maak Blogposts aan</NavLink>
           {gebruiker && (
             <button
               onClick={() => {

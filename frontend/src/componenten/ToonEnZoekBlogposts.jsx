@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Zoek from "./Zoek";
 import { useContext, createContext } from "react";
-import Getblogposts from "../paginas/blogposts/blogpostspagina";
+import Getblogposts from "../paginas/blogposts/Blogpostspagina";
 
 export const blogpostslijstcontext = createContext();
 
@@ -10,9 +10,7 @@ export default function ToonEnZoekblogposts() {
 
   return (
     <>
-      <blogpostslijstcontext.Provider value={setResultaat}>
-        <Zoek />
-      </blogpostslijstcontext.Provider>
+      <Zoek setResultaat={setResultaat} />
 
       <blogpostslijstcontext.Provider value={resultaat}>
         <Getblogposts />

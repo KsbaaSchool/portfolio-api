@@ -1,10 +1,6 @@
 import React, { useContext, useState } from "react";
 
-import { blogpostslijstcontext } from "./ToonEnZoekBlogposts";
-
-function Zoek() {
-  const setResultaat = useContext(blogpostslijstcontext);
-
+function Zoek({ setResultaat }) {
   // const updateResultaat = (e) => {e.preventDefault();
   // setResultaat(e.target.zoekbalk.value )}
 
