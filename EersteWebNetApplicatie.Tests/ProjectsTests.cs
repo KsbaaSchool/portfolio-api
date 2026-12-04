@@ -42,7 +42,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient editor = await factory.GetClient("Editor");
 
 
-            HttpResponseMessage maakProject = await editor.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage maakProject = await editor.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Mijn Test Project",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -59,7 +59,7 @@ namespace EersteWebNetApplicatie.Tests
 
             
 
-            HttpResponseMessage reactie = await client.GetAsync("/Projects");
+            HttpResponseMessage reactie = await client.GetAsync("/api/Projects");
 
 
 
@@ -82,7 +82,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient geenloginClient = factory.CreateClient();
 
-            HttpResponseMessage responseproject = await editor.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage responseproject = await editor.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Mijn Test Project",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -96,7 +96,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int id = dto.ID;
 
-            HttpResponseMessage reactie = await geenloginClient.GetAsync("Projects/" + id);
+            HttpResponseMessage reactie = await geenloginClient.GetAsync("/api/Projects/" + id);
 
 
 
@@ -111,7 +111,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient clientAsEditor = await factory.GetClient("Editor");
 
-            HttpResponseMessage projectResponse = await clientAsEditor.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage projectResponse = await clientAsEditor.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Mijn Test Project",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -124,7 +124,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int projectId = dto.ID;
 
-            HttpResponseMessage projectById = await clientAsEditor.GetAsync("/Projects/" + projectId);
+            HttpResponseMessage projectById = await clientAsEditor.GetAsync("/api/Projects/" + projectId);
 
             Assert.Equal(HttpStatusCode.Created, projectResponse.StatusCode);
 
@@ -140,7 +140,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage responseproject = await client.GetAsync("/Projects/0");
+            HttpResponseMessage responseproject = await client.GetAsync("/api/Projects/0");
       
 
 
@@ -155,7 +155,7 @@ namespace EersteWebNetApplicatie.Tests
         [Fact]
         public async Task Post_ZonderLogin_Geeft401() {
 
-            HttpResponseMessage postresponse = await client.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage postresponse = await client.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Mijn Test Project Zonderlogin",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -176,7 +176,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient gast = await factory.GetClient("Gast");
 
-            HttpResponseMessage post = await gast.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await gast.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Mijn Test Project",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -197,7 +197,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient admin = await factory.GetClient("Admin");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Mijn Test Project",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -219,7 +219,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient admin = await factory.GetClient("Admin");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Mijn Test Project",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -240,7 +240,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient admin = await factory.GetClient("Admin");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Post aanmaken",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -253,7 +253,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int dtoID = dto.ID;
 
-            HttpResponseMessage put = await client.PutAsJsonAsync("/Projects/" + dtoID, new ProjectRequestDTO
+            HttpResponseMessage put = await client.PutAsJsonAsync("/api/Projects/" + dtoID, new ProjectRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -275,7 +275,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient gast = await factory.GetClient("Gast");
 
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Post aanmaken",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -288,7 +288,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int dtoID = dto.ID;
 
-            HttpResponseMessage put = await gast.PutAsJsonAsync("/Projects/" + dtoID, new ProjectRequestDTO
+            HttpResponseMessage put = await gast.PutAsJsonAsync("/api/Projects/" + dtoID, new ProjectRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -313,7 +313,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient editor = await factory.GetClient("Editor");
 
 
-            HttpResponseMessage post = await editor.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await editor.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Post aanmaken",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -329,7 +329,7 @@ namespace EersteWebNetApplicatie.Tests
 
             String nieuwetitel = "dan UPDATE NU (geupdate)";
 
-            HttpResponseMessage put = await editor.PutAsJsonAsync("/Projects/" + dtoID, new ProjectRequestDTO
+            HttpResponseMessage put = await editor.PutAsJsonAsync("/api/Projects/" + dtoID, new ProjectRequestDTO
             {
                 titel = nieuwetitel,
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -339,7 +339,7 @@ namespace EersteWebNetApplicatie.Tests
             });
 
 
-            HttpResponseMessage get = await editor.GetAsync("/Projects/" + dtoID);
+            HttpResponseMessage get = await editor.GetAsync("/api/Projects/" + dtoID);
 
             var getDto = await get.Content.ReadFromJsonAsync<ProjectResponseDTO>();
 
@@ -358,7 +358,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
 
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Post aanmaken",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -371,7 +371,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int dtoID = dto.ID;
 
-            HttpResponseMessage put = await admin.PutAsJsonAsync("/Projects/" + dtoID, new ProjectRequestDTO
+            HttpResponseMessage put = await admin.PutAsJsonAsync("/api/Projects/" + dtoID, new ProjectRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -395,7 +395,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
 
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Post aanmaken",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -408,7 +408,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int dtoID = dto.ID;
 
-            HttpResponseMessage put = await admin.PutAsJsonAsync("/Projects/" + dtoID, new ProjectRequestDTO
+            HttpResponseMessage put = await admin.PutAsJsonAsync("/api/Projects/" + dtoID, new ProjectRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -435,7 +435,7 @@ namespace EersteWebNetApplicatie.Tests
 
      
 
-            HttpResponseMessage put = await admin.PutAsJsonAsync("/Projects/0", new ProjectRequestDTO
+            HttpResponseMessage put = await admin.PutAsJsonAsync("/api/Projects/0", new ProjectRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -456,7 +456,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient admin = await factory.GetClient("Admin");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "delete mij",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -471,7 +471,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await client.DeleteAsync("/Projects/" + dtoID);
+            HttpResponseMessage delete = await client.DeleteAsync("/api/Projects/" + dtoID);
 
 
             Assert.Equal(HttpStatusCode.Unauthorized, delete.StatusCode);
@@ -486,7 +486,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
             HttpClient gast = await factory.GetClient("Gast");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "delete mij",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -501,7 +501,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await gast.DeleteAsync("/Projects/" + dtoID);
+            HttpResponseMessage delete = await gast.DeleteAsync("/api/Projects/" + dtoID);
 
 
             Assert.Equal(HttpStatusCode.Forbidden, delete.StatusCode);
@@ -516,7 +516,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient editor = await factory.GetClient("Editor");
 
 
-            HttpResponseMessage post = await editor.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await editor.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Post aanmaken",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -531,10 +531,10 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await editor.DeleteAsync("/Projects/" + dtoID);
+            HttpResponseMessage delete = await editor.DeleteAsync("/api/Projects/" + dtoID);
 
 
-            HttpResponseMessage get = await editor.GetAsync("/Projects/" + dtoID);
+            HttpResponseMessage get = await editor.GetAsync("/api/Projects/" + dtoID);
 
             var getDto = await get.Content.ReadFromJsonAsync<ProjectResponseDTO>();
 
@@ -552,7 +552,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
 
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Post aanmaken",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -567,7 +567,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await admin.DeleteAsync("/Projects/" + dtoID);
+            HttpResponseMessage delete = await admin.DeleteAsync("/api/Projects/" + dtoID);
 
 
 
@@ -588,7 +588,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await admin.DeleteAsync("/Projects/0");
+            HttpResponseMessage delete = await admin.DeleteAsync("/api/Projects/0");
 
 
 

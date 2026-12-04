@@ -33,7 +33,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient client = CreateClient();
 
-            HttpResponseMessage registratie = await client.PostAsJsonAsync("/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage registratie = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
             registratie.EnsureSuccessStatusCode();
 
@@ -67,7 +67,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage login = await client.PostAsJsonAsync("/Account/login", new LoginDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage login = await client.PostAsJsonAsync("/api/Account/login", new LoginDTO { email = email, wachtwoord = wachtwoord });
 
             login.EnsureSuccessStatusCode();
 

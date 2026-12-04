@@ -28,7 +28,7 @@ namespace EersteWebNetApplicatie.Tests
             String email = Guid.NewGuid() + "@test.nl";
             String wachtwoord = "As1." + Guid.NewGuid;
 
-            HttpResponseMessage registerResponse = await client.PostAsJsonAsync("/Account/register", new RegisterDTO {email = email , wachtwoord = wachtwoord });
+            HttpResponseMessage registerResponse = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO {email = email , wachtwoord = wachtwoord });
 
 
             Assert.Equal(HttpStatusCode.OK, registerResponse.StatusCode);
@@ -44,7 +44,7 @@ namespace EersteWebNetApplicatie.Tests
             String email = "Faaaa";
             String wachtwoord = "As1." + Guid.NewGuid;
 
-            HttpResponseMessage registerResponse = await client.PostAsJsonAsync("/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage registerResponse = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
 
             Assert.Equal(HttpStatusCode.BadRequest, registerResponse.StatusCode);
@@ -59,10 +59,10 @@ namespace EersteWebNetApplicatie.Tests
             String email = Guid.NewGuid() + "@test.nl";
             String wachtwoord = "As1." + Guid.NewGuid;
 
-            HttpResponseMessage maakaccountmetemail = await client.PostAsJsonAsync("/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage maakaccountmetemail = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
 
-            HttpResponseMessage maakaccountNogEenKeermetemail = await client.PostAsJsonAsync("/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage maakaccountNogEenKeermetemail = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
             Assert.Equal(HttpStatusCode.BadRequest, maakaccountNogEenKeermetemail.StatusCode);
 
@@ -77,11 +77,11 @@ namespace EersteWebNetApplicatie.Tests
             String email = Guid.NewGuid() + "@test.nl";
             String wachtwoord = "As1." + Guid.NewGuid;
 
-            HttpResponseMessage newaccount = await client.PostAsJsonAsync("/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage newaccount = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
-            HttpResponseMessage login = await client.PostAsJsonAsync("/Account/login", new LoginDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage login = await client.PostAsJsonAsync("/api/Account/login", new LoginDTO { email = email, wachtwoord = wachtwoord });
 
-            HttpResponseMessage post = await client.PostAsJsonAsync("/Projects", new ProjectRequestDTO
+            HttpResponseMessage post = await client.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {
                 titel = "Mijn Test Project",
                 beschrijving = "Dit is een testbeschrijving voor het project",
@@ -102,9 +102,9 @@ namespace EersteWebNetApplicatie.Tests
             String email = Guid.NewGuid() + "@test.nl";
             String wachtwoord = "As1." + Guid.NewGuid;
 
-            HttpResponseMessage register = await client.PostAsJsonAsync("/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage register = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
-            HttpResponseMessage login = await client.PostAsJsonAsync("/Account/login", new LoginDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage login = await client.PostAsJsonAsync("/api/Account/login", new LoginDTO { email = email, wachtwoord = wachtwoord });
 
 
             Assert.Equal(HttpStatusCode.OK, login.StatusCode);
@@ -122,9 +122,9 @@ namespace EersteWebNetApplicatie.Tests
             String email = Guid.NewGuid() + "@test.nl";
             String wachtwoord = "As1." + Guid.NewGuid;
 
-            HttpResponseMessage register = await client.PostAsJsonAsync("/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage register = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
-            HttpResponseMessage loginmetFoutWW = await client.PostAsJsonAsync("/Account/login", new LoginDTO { email = email, wachtwoord = "fakewachtwoord" });
+            HttpResponseMessage loginmetFoutWW = await client.PostAsJsonAsync("/api/Account/login", new LoginDTO { email = email, wachtwoord = "fakewachtwoord" });
 
 
             Assert.Equal(HttpStatusCode.Unauthorized, loginmetFoutWW.StatusCode);
@@ -140,9 +140,9 @@ namespace EersteWebNetApplicatie.Tests
             String email = Guid.NewGuid() + "@test.nl";
             String wachtwoord = "As1." + Guid.NewGuid;
 
-            HttpResponseMessage register = await client.PostAsJsonAsync("/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
+            HttpResponseMessage register = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
-            HttpResponseMessage loginmetOnbekendEmail = await client.PostAsJsonAsync("/Account/login", new LoginDTO { email = Guid.NewGuid() + "@test.nl", wachtwoord = wachtwoord });
+            HttpResponseMessage loginmetOnbekendEmail = await client.PostAsJsonAsync("/api/Account/login", new LoginDTO { email = Guid.NewGuid() + "@test.nl", wachtwoord = wachtwoord });
 
 
             Assert.Equal(HttpStatusCode.Unauthorized, loginmetOnbekendEmail.StatusCode);

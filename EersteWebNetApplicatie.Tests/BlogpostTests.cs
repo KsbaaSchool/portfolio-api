@@ -29,7 +29,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient editor = await factory.GetClient("Editor");
 
 
-            HttpResponseMessage maakBlogpost = await editor.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage maakBlogpost = await editor.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Mijn Test Blogpost",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -44,7 +44,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage reactie = await client.GetAsync("/BlogPost");
+            HttpResponseMessage reactie = await client.GetAsync("/api/BlogPost");
 
 
 
@@ -67,7 +67,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient geenloginClient = factory.CreateClient();
 
-            HttpResponseMessage responseBlogpost = await editor.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage responseBlogpost = await editor.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Mijn Test Blogpost",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -79,7 +79,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int id = dto.ID;
 
-            HttpResponseMessage reactie = await geenloginClient.GetAsync("/BlogPost/" + id);
+            HttpResponseMessage reactie = await geenloginClient.GetAsync("/api/BlogPost/" + id);
 
 
 
@@ -93,7 +93,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient clientAsEditor = await factory.GetClient("Editor");
 
-            HttpResponseMessage blogpostResponse = await clientAsEditor.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage blogpostResponse = await clientAsEditor.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Mijn Test Blogpost",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -104,7 +104,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int blogpostId = dto.ID;
 
-            HttpResponseMessage blogpostById = await clientAsEditor.GetAsync("/BlogPost/" + blogpostId);
+            HttpResponseMessage blogpostById = await clientAsEditor.GetAsync("/api/BlogPost/" + blogpostId);
 
             Assert.Equal(HttpStatusCode.Created, blogpostResponse.StatusCode);
 
@@ -118,7 +118,7 @@ namespace EersteWebNetApplicatie.Tests
         public async Task GetOpId_OnbekendId_Geeft404()
         {
 
-            HttpResponseMessage responseBlogpost = await client.GetAsync("/BlogPost/0");
+            HttpResponseMessage responseBlogpost = await client.GetAsync("/api/BlogPost/0");
 
 
             Assert.Equal(HttpStatusCode.NotFound, responseBlogpost.StatusCode);
@@ -128,7 +128,7 @@ namespace EersteWebNetApplicatie.Tests
         [Fact]
         public async Task Post_ZonderLogin_Geeft401() {
 
-            HttpResponseMessage postresponse = await client.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage postresponse = await client.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Mijn Test Blogpost Zonderlogin",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -147,7 +147,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient gast = await factory.GetClient("Gast");
 
-            HttpResponseMessage post = await gast.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await gast.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Mijn Test Blogpost",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -166,7 +166,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient admin = await factory.GetClient("Admin");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Mijn Test Blogpost",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -186,7 +186,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient admin = await factory.GetClient("Admin");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Mijn Test Blogpost",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -205,7 +205,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient admin = await factory.GetClient("Admin");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Blogpost aanmaken",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -216,7 +216,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int dtoID = dto.ID;
 
-            HttpResponseMessage put = await client.PutAsJsonAsync("/BlogPost/" + dtoID, new BlogPostRequestDTO
+            HttpResponseMessage put = await client.PutAsJsonAsync("/api/BlogPost/" + dtoID, new BlogPostRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -237,7 +237,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient gast = await factory.GetClient("Gast");
 
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Blogpost aanmaken",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -248,7 +248,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int dtoID = dto.ID;
 
-            HttpResponseMessage put = await gast.PutAsJsonAsync("/BlogPost/" + dtoID, new BlogPostRequestDTO
+            HttpResponseMessage put = await gast.PutAsJsonAsync("/api/BlogPost/" + dtoID, new BlogPostRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -271,7 +271,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient editor = await factory.GetClient("Editor");
 
 
-            HttpResponseMessage post = await editor.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await editor.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Blogpost aanmaken",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -285,7 +285,7 @@ namespace EersteWebNetApplicatie.Tests
 
             String nieuwetitel = "dan UPDATE NU (geupdate)";
 
-            HttpResponseMessage put = await editor.PutAsJsonAsync("/BlogPost/" + dtoID, new BlogPostRequestDTO
+            HttpResponseMessage put = await editor.PutAsJsonAsync("/api/BlogPost/" + dtoID, new BlogPostRequestDTO
             {
                 titel = nieuwetitel,
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -293,7 +293,7 @@ namespace EersteWebNetApplicatie.Tests
             });
 
 
-            HttpResponseMessage get = await editor.GetAsync("/BlogPost/" + dtoID);
+            HttpResponseMessage get = await editor.GetAsync("/api/BlogPost/" + dtoID);
 
             var getDto = await get.Content.ReadFromJsonAsync<BlogPostResponseDTO>();
 
@@ -312,7 +312,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
 
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Blogpost aanmaken",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -323,7 +323,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int dtoID = dto.ID;
 
-            HttpResponseMessage put = await admin.PutAsJsonAsync("/BlogPost/" + dtoID, new BlogPostRequestDTO
+            HttpResponseMessage put = await admin.PutAsJsonAsync("/api/BlogPost/" + dtoID, new BlogPostRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate) blogpost lesgoo",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -345,7 +345,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
 
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Blogpost aanmaken",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -356,7 +356,7 @@ namespace EersteWebNetApplicatie.Tests
 
             int dtoID = dto.ID;
 
-            HttpResponseMessage put = await admin.PutAsJsonAsync("/BlogPost/" + dtoID, new BlogPostRequestDTO
+            HttpResponseMessage put = await admin.PutAsJsonAsync("/api/BlogPost/" + dtoID, new BlogPostRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 // inhoud weggelaten
@@ -377,7 +377,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
 
 
-            HttpResponseMessage put = await admin.PutAsJsonAsync("/BlogPost/0", new BlogPostRequestDTO
+            HttpResponseMessage put = await admin.PutAsJsonAsync("/api/BlogPost/0", new BlogPostRequestDTO
             {
                 titel = "dan UPDATE NU (geupdate)",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -396,7 +396,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient admin = await factory.GetClient("Admin");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "delete mij",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -409,7 +409,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await client.DeleteAsync("/BlogPost/" + dtoID);
+            HttpResponseMessage delete = await client.DeleteAsync("/api/BlogPost/" + dtoID);
 
 
             Assert.Equal(HttpStatusCode.Unauthorized, delete.StatusCode);
@@ -424,7 +424,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
             HttpClient gast = await factory.GetClient("Gast");
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "delete mij",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -437,7 +437,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await gast.DeleteAsync("/BlogPost/" + dtoID);
+            HttpResponseMessage delete = await gast.DeleteAsync("/api/BlogPost/" + dtoID);
 
 
             Assert.Equal(HttpStatusCode.Forbidden, delete.StatusCode);
@@ -452,7 +452,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient editor = await factory.GetClient("Editor");
 
 
-            HttpResponseMessage post = await editor.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await editor.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Blogpost aanmaken",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -465,10 +465,10 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await editor.DeleteAsync("/BlogPost/" + dtoID);
+            HttpResponseMessage delete = await editor.DeleteAsync("/api/BlogPost/" + dtoID);
 
 
-            HttpResponseMessage get = await editor.GetAsync("/BlogPost/" + dtoID);
+            HttpResponseMessage get = await editor.GetAsync("/api/BlogPost/" + dtoID);
 
 
             Assert.Equal(HttpStatusCode.OK, delete.StatusCode);
@@ -484,7 +484,7 @@ namespace EersteWebNetApplicatie.Tests
             HttpClient admin = await factory.GetClient("Admin");
 
 
-            HttpResponseMessage post = await admin.PostAsJsonAsync("/BlogPost", new BlogPostRequestDTO
+            HttpResponseMessage post = await admin.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
                 titel = "Blogpost aanmaken",
                 inhoud = "Dit is de inhoud van de testblogpost",
@@ -497,7 +497,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await admin.DeleteAsync("/BlogPost/" + dtoID);
+            HttpResponseMessage delete = await admin.DeleteAsync("/api/BlogPost/" + dtoID);
 
 
 
@@ -515,7 +515,7 @@ namespace EersteWebNetApplicatie.Tests
 
 
 
-            HttpResponseMessage delete = await admin.DeleteAsync("/BlogPost/0");
+            HttpResponseMessage delete = await admin.DeleteAsync("/api/BlogPost/0");
 
 
 
