@@ -1,10 +1,10 @@
 import { NavLink, Outlet } from "react-router";
 import React, { createContext, useContext, useState } from "react";
-import { ingelogdAScontext } from "../context/Gebruikerscontext";
-import loguit from "../api/account";
+import { IngelogdAlsContext } from "../context/GebruikersContext";
+import logUit from "../api/account";
 
-export default function RoutLayout() {
-  const { gebruiker, setgebruiker } = useContext(ingelogdAScontext);
+export default function RootLayout() {
+  const { gebruiker, setGebruiker } = useContext(IngelogdAlsContext);
 
   return (
     <div className="root-layout">
@@ -19,8 +19,8 @@ export default function RoutLayout() {
           {gebruiker && (
             <button
               onClick={async () => {
-                loguit();
-                setgebruiker(null);
+                logUit();
+                setGebruiker(null);
               }}
             >
               LOG UIT

@@ -1,20 +1,20 @@
 import React, { useState } from "react";
 import Zoek from "./Zoek";
 import { useContext, createContext } from "react";
-import Getblogposts from "../paginas/blogposts/Blogpostspagina";
+import BlogpostsPagina from "../paginas/blogposts/BlogpostsPagina";
 
-export const blogpostslijstcontext = createContext();
+export const BlogpostsLijstContext = createContext();
 
-export default function ToonEnZoekblogposts() {
+export default function ToonEnZoekBlogposts() {
   const [resultaat, setResultaat] = useState("");
 
   return (
     <>
       <Zoek setResultaat={setResultaat} />
 
-      <blogpostslijstcontext.Provider value={resultaat}>
-        <Getblogposts />
-      </blogpostslijstcontext.Provider>
+      <BlogpostsLijstContext.Provider value={resultaat}>
+        <BlogpostsPagina />
+      </BlogpostsLijstContext.Provider>
     </>
   );
 }

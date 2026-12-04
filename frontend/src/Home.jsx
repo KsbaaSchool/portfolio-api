@@ -1,14 +1,14 @@
-import Getprojects from "./paginas/projects/projectenpagina";
+import ProjectenPagina from "./paginas/projects/ProjectenPagina";
 import { useContext, useState } from "react";
 import { createContext } from "react";
-import Loginpagina from "./paginas/account/Loginpagina";
-import { ingelogdAScontext } from "./context/Gebruikerscontext";
+import LoginPagina from "./paginas/account/LoginPagina";
+import { IngelogdAlsContext } from "./context/GebruikersContext";
 import Zoek from "./componenten/Zoek";
 import ToonEnZoekProjecten from "./componenten/ToonEnZoekProjecten";
-import ToonEnZoekblogposts from "./componenten/ToonEnZoekBlogposts";
+import ToonEnZoekBlogposts from "./componenten/ToonEnZoekBlogposts";
 
 function Home() {
-  const { gebruiker } = useContext(ingelogdAScontext);
+  const { gebruiker } = useContext(IngelogdAlsContext);
 
   function toonRol() {
     if (gebruiker === null) return "JE MOET INLOGGEN!";
@@ -33,7 +33,7 @@ function Home() {
       <ToonEnZoekProjecten />
 
       <h2>Blogposts:</h2>
-      <ToonEnZoekblogposts />
+      <ToonEnZoekBlogposts />
     </>
   );
 }

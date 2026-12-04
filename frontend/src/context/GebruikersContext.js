@@ -1,5 +1,5 @@
 import React from 'react'
 import { createContext } from 'react';
 
-export const ingelogdAScontext = createContext();
+export const IngelogdAlsContext = createContext();
 

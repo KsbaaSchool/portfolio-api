@@ -1,21 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { haalblogpostById } from "../../api/blogpost";
+import { haalBlogpostById } from "../../api/blogpost";
 import { useNavigate } from "react-router";
 import { verwijderBlogpost } from "../../api/blogpost";
 
 import { useContext } from "react";
-import { ingelogdAScontext } from "../../context/Gebruikerscontext";
+import { IngelogdAlsContext } from "../../context/GebruikersContext";
 export default function BlogpostDetails() {
   const [loading, setLoading] = useState(true);
   const { id } = useParams();
 
   const navigate = useNavigate();
 
-  const [errormessage, setErrormessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const [blogpost, setblogpost] = useState({});
-  const { gebruiker } = useContext(ingelogdAScontext);
+  const [blogpost, setBlogpost] = useState({});
+  const { gebruiker } = useContext(IngelogdAlsContext);
 
   let isAdminOfEditor = false;
   if (
@@ -28,17 +28,17 @@ export default function BlogpostDetails() {
     let genegeerd = false;
     async function haalById(id) {
       try {
-        const blogpost = await haalblogpostById(id);
+        const blogpost = await haalBlogpostById(id);
         if (blogpost.ok) {
           const blogpostje = await blogpost.json();
 
-          if (!genegeerd) setblogpost(blogpostje);
+          if (!genegeerd) setBlogpost(blogpostje);
         } else {
-          setErrormessage("Geen blogpost gevonden!");
+          setErrorMessage("Geen blogpost gevonden!");
         }
       } catch (error) {
         console.log(error + " DAAROM WERKT NIET");
-        setErrormessage("kon geen blogpost ophalen");
+        setErrorMessage("kon geen blogpost ophalen");
       } finally {
         setLoading(false);
       }
@@ -59,11 +59,11 @@ export default function BlogpostDetails() {
       <p>dit zijn Blogpost details:</p>
       {blogpost.titel && <p>titel: {blogpost.titel} </p>}
       {blogpost.inhoud && <p>inhoud: {blogpost.inhoud} </p>}
-      {blogpost.publicatiedatum && (
-        <p>publicatieDatum: {blogpost.publicatieDatum} </p>
+      {blogpost.publicatieDatum && (
+        <p>publicatiedatum: {blogpost.publicatieDatum} </p>
       )}
 
-      <h2>{errormessage}</h2>
+      <h2>{errorMessage}</h2>
 
       <br></br>
       <br></br>
@@ -90,12 +90,12 @@ export default function BlogpostDetails() {
                   if (antwoord.ok) {
                     navigate("/");
                   } else if (antwoord.status === 401) {
-                    setErrormessage("je moet inloggen");
+                    setErrorMessage("je moet inloggen");
                   } else if (antwoord.status === 403) {
-                    setErrormessage("je mag niet verwijderen");
+                    setErrorMessage("je mag niet verwijderen");
                   }
                 } catch (error) {
-                  setErrormessage(error.message);
+                  setErrorMessage(error.message);
                 }
               }
             }}

@@ -14,10 +14,10 @@ export default function BlogpostLabels({ methodBlogpost, melding, blogpost }) {
           defaultValue={blogpost?.inhoud}
         ></input>
         <br></br>
-        <label htmlFor="publicatiedatum">publicatiedatum:</label>
+        <label htmlFor="publicatieDatum">publicatiedatum:</label>
         <input
-          id="publicatiedatum"
-          name="publicatiedatum"
+          id="publicatieDatum"
+          name="publicatieDatum"
           defaultValue={blogpost?.publicatieDatum.slice(0, 10)}
         ></input>
         <br></br>

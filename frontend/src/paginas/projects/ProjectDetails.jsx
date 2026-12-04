@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { haalprojectById } from "../../api/projects";
+import { haalProjectById } from "../../api/projects";
 import { useNavigate } from "react-router";
 import { verwijderProject } from "../../api/projects";
 import { useContext } from "react";
-import { ingelogdAScontext } from "../../context/Gebruikerscontext";
+import { IngelogdAlsContext } from "../../context/GebruikersContext";
 
 export default function ProjectDetails() {
   const [loading, setLoading] = useState(true);
   const { id } = useParams();
   const navigate = useNavigate();
-  const [errormessage, setErrormessage] = useState("");
-  const { gebruiker } = useContext(ingelogdAScontext);
+  const [errorMessage, setErrorMessage] = useState("");
+  const { gebruiker } = useContext(IngelogdAlsContext);
 
   let isAdminOfEditor = false;
   if (
@@ -20,24 +20,24 @@ export default function ProjectDetails() {
   ) {
     isAdminOfEditor = true;
   }
-  const [project, setproject] = useState({});
+  const [project, setProject] = useState({});
 
   useEffect(() => {
     let genegeerd = false;
 
     async function haalById(id) {
       try {
-        const project = await haalprojectById(id);
+        const project = await haalProjectById(id);
         if (project.ok) {
           const projectje = await project.json();
 
-          if (!genegeerd) setproject(projectje);
+          if (!genegeerd) setProject(projectje);
         } else {
-          setErrormessage("Geen Project gevonden!");
+          setErrorMessage("Geen Project gevonden!");
         }
       } catch (error) {
         console.log(error + " DAAROM WERKT NIET");
-        setErrormessage("kon geen project ophalen");
+        setErrorMessage("kon geen project ophalen");
       } finally {
         setLoading(false);
       }
@@ -62,7 +62,7 @@ export default function ProjectDetails() {
       {project.Datum && <p>Datum: {project.Datum} </p>}
       {project.gitHubUrl && <p>link: {project.gitHubUrl} </p>}
 
-      <h2>{errormessage}</h2>
+      <h2>{errorMessage}</h2>
       <br></br>
       {isAdminOfEditor && (
         <>
@@ -86,12 +86,12 @@ export default function ProjectDetails() {
                   if (antwoord.ok) {
                     navigate("/");
                   } else if (antwoord.status === 401) {
-                    setErrormessage("je moet inloggen");
+                    setErrorMessage("je moet inloggen");
                   } else if (antwoord.status === 403) {
-                    setErrormessage("je mag niet verwijderen");
+                    setErrorMessage("je mag niet verwijderen");
                   }
                 } catch (error) {
-                  setErrormessage(error.message);
+                  setErrorMessage(error.message);
                 }
               }
             }}

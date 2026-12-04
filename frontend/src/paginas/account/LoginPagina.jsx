@@ -1,29 +1,29 @@
 import React, { useContext, useState } from "react";
-import { ingelogdAScontext } from "../../context/Gebruikerscontext";
+import { IngelogdAlsContext } from "../../context/GebruikersContext";
 import { useNavigate } from "react-router";
-import { logIN } from "../../api/account";
+import { logIn } from "../../api/account";
 
-export default function Loginpagina() {
-  const { setgebruiker, checkditAccount } = useContext(ingelogdAScontext);
+export default function LoginPagina() {
+  const { setGebruiker, checkDitAccount } = useContext(IngelogdAlsContext);
 
   const navigate = useNavigate();
-  const [loading, setloading] = useState(false);
-  const [foutmelding, setfoutmelding] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [foutmelding, setFoutmelding] = useState(false);
   const [email, setEmail] = useState("");
   const [wachtwoord, setWachtwoord] = useState("");
 
   async function inloggen(e) {
     e.preventDefault();
-    setloading(true);
+    setLoading(true);
     try {
-      const antwoord = await logIN(email, wachtwoord);
+      const antwoord = await logIn(email, wachtwoord);
 
       if (!antwoord.ok) {
-        setloading(false);
+        setLoading(false);
 
-        setfoutmelding(true);
+        setFoutmelding(true);
       } else {
-        await checkditAccount();
+        await checkDitAccount();
 
         navigate("/");
       }

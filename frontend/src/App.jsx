@@ -8,13 +8,13 @@ import {
   RouterProvider,
 } from "react-router";
 import Home from "./Home";
-import RoutLayout from "./Layouts/RoutLayout";
+import RootLayout from "./layouts/RootLayout";
 import ProjectDetails from "./paginas/projects/ProjectDetails";
 import { createContext, useContext, useEffect, useState } from "react";
-import { ingelogdAScontext } from "./context/Gebruikerscontext";
+import { IngelogdAlsContext } from "./context/GebruikersContext";
 import Register from "./paginas/account/Register";
-import Loginpagina from "./paginas/account/Loginpagina";
-import Nietgevonden from "./paginas/nietsgevonden";
+import LoginPagina from "./paginas/account/LoginPagina";
+import NietsGevonden from "./paginas/NietsGevonden";
 import { checkAccount } from "./api/account";
 import BlogpostDetails from "./paginas/blogposts/BlogpostDetails";
 import MaakProject from "./paginas/projects/MaakProject";
@@ -24,12 +24,12 @@ import ProjectUpdate from "./paginas/projects/ProjectUpdate";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
-    <Route path="/" element={<RoutLayout />}>
+    <Route path="/" element={<RootLayout />}>
       <Route index element={<Home />} />
 
       <Route path="register" element={<Register />} />
 
-      <Route path="loginpagina" element={<Loginpagina />} />
+      <Route path="loginpagina" element={<LoginPagina />} />
 
       <Route path="maakProject" element={<MaakProject />} />
 
@@ -48,23 +48,23 @@ const router = createBrowserRouter(
 
       <Route path="blogpostdetails/:id" element={<BlogpostDetails />} />
 
-      <Route path="*" element={<Nietgevonden />} />
+      <Route path="*" element={<NietsGevonden />} />
     </Route>,
   ),
 );
 
 function App() {
-  const [gebruiker, setgebruiker] = useState(null);
+  const [gebruiker, setGebruiker] = useState(null);
 
   //
-  async function checkditAccount() {
+  async function checkDitAccount() {
     try {
       const antwoord = await checkAccount();
 
       if (antwoord.ok) {
-        const gebruikerEnRols = await antwoord.json();
+        const gebruikerEnRollen = await antwoord.json();
 
-        setgebruiker(gebruikerEnRols);
+        setGebruiker(gebruikerEnRollen);
       } else {
         console.log(
           "geen gebruiker gevonden, je moet inloggen of een account maken ",
@@ -76,15 +76,15 @@ function App() {
   }
 
   useEffect(() => {
-    checkditAccount();
+    checkDitAccount();
   }, []);
 
   return (
-    <ingelogdAScontext.Provider
-      value={{ gebruiker, setgebruiker, checkditAccount }}
+    <IngelogdAlsContext.Provider
+      value={{ gebruiker, setGebruiker, checkDitAccount }}
     >
       <RouterProvider router={router} />
-    </ingelogdAScontext.Provider>
+    </IngelogdAlsContext.Provider>
   );
 }
 

@@ -1,4 +1,4 @@
-export default async function loguit() {
+export default async function logUit() {
   try {
     const antwoord = await fetch("/api/Account/signout", {
       method: "POST",
@@ -19,7 +19,7 @@ export async function checkAccount() {
   return await fetch("/api/Account/check_Account");
 }
 
-export async function logIN(email, wachtwoord) {
+export async function logIn(email, wachtwoord) {
   return await fetch("/api/Account/login", {
     method: "Post",
     headers: {

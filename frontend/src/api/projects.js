@@ -1,11 +1,11 @@
-export default async function haalProjectenop() {
+export default async function haalProjectenOp() {
   const antwoord = await fetch("/api/Projects");
-  const jsonlijstje = await antwoord.json();
+  const jsonLijstje = await antwoord.json();
 
-  return jsonlijstje;
+  return jsonLijstje;
 }
 
-export async function haalprojectById(id) {
+export async function haalProjectById(id) {
   return await fetch(`/api/Projects/${id}`);
 }
 
@@ -13,7 +13,7 @@ export async function maakProject(
   titel,
   beschrijving,
   categorie,
-  githuburl,
+  gitHubUrl,
   datum,
 ) {
   return await fetch(`/api/Projects`, {
@@ -23,7 +23,7 @@ export async function maakProject(
       titel: titel,
       beschrijving: beschrijving,
       Categorie: categorie,
-      GitHubUrl: githuburl,
+      GitHubUrl: gitHubUrl,
       Datum: datum,
     }),
   });
@@ -34,7 +34,7 @@ export async function updateProject(
   titel,
   beschrijving,
   categorie,
-  githuburl,
+  gitHubUrl,
   datum,
 ) {
   return await fetch(`/api/Projects/${id}`, {
@@ -44,7 +44,7 @@ export async function updateProject(
       titel: titel,
       beschrijving: beschrijving,
       Categorie: categorie,
-      GitHubUrl: githuburl,
+      GitHubUrl: gitHubUrl,
       Datum: datum,
     }),
   });

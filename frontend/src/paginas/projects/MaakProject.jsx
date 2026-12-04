@@ -2,39 +2,39 @@ import React, { useState } from "react";
 import { maakProject } from "../../api/projects";
 
 export default function MaakProject() {
-  const [melding, setmelding] = useState("");
+  const [melding, setMelding] = useState("");
 
   async function postProject(e) {
     e.preventDefault();
     const form = e.target;
 
-    const formdata = new FormData(form);
+    const formData = new FormData(form);
 
     try {
       const antwoord = await maakProject(
-        formdata.get("titel"),
-        formdata.get("beschrijving"),
-        formdata.get("categorie"),
-        formdata.get("githuburl"),
-        formdata.get("datum"),
+        formData.get("titel"),
+        formData.get("beschrijving"),
+        formData.get("categorie"),
+        formData.get("gitHubUrl"),
+        formData.get("datum"),
       );
 
       if (antwoord.status === 403) {
-        setmelding(antwoord.status + ": je mag dit niet doen");
+        setMelding(antwoord.status + ": je mag dit niet doen");
       } else if (antwoord.status === 401) {
-        setmelding(antwoord.status + " : Je bent niet ingelogd!");
+        setMelding(antwoord.status + " : Je bent niet ingelogd!");
       } else if (!antwoord.ok) {
-        setmelding(
+        setMelding(
           antwoord.status +
             ": verkeerde waarde(s) ingetikt, waarschijnlijk de datum is fout, de datum moet zo: JJJJ-MM-DD",
         );
       } else {
-        setmelding("gelukt! Project is aangemaakt!");
+        setMelding("gelukt! Project is aangemaakt!");
 
         console.log(await antwoord.json());
       }
     } catch (error) {
-      setmelding(error.message);
+      setMelding(error.message);
     }
   }
 
@@ -51,7 +51,7 @@ export default function MaakProject() {
         <input id="Categorie" name="categorie"></input>
         <br></br>
         <label htmlFor="GithubUrl">githuburl:</label>
-        <input id="GithubUrl" name="githuburl"></input>
+        <input id="GithubUrl" name="gitHubUrl"></input>
         <br></br>
         <label htmlFor="Datum">en de datum graag:</label>
         <input id="Datum" name="datum"></input>

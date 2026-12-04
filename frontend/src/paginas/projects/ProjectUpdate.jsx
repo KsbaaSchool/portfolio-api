@@ -1,49 +1,49 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { haalprojectById, updateProject } from "../../api/projects";
+import { haalProjectById, updateProject } from "../../api/projects";
 import ProjectLabels from "./ProjectLabels";
 export default function ProjectUpdate() {
-  const [melding, setmelding] = useState("");
-  const [project, setproject] = useState();
+  const [melding, setMelding] = useState("");
+  const [project, setProject] = useState();
 
   const { id } = useParams();
   useEffect(() => {
     let genegeerd = false;
-    async function haalProjectsOp() {
+    async function haalProjectOp() {
       try {
-        const antwoord = await haalprojectById(id);
+        const antwoord = await haalProjectById(id);
 
         const project = await antwoord.json();
         if (!genegeerd) {
-          setproject(project);
+          setProject(project);
         }
 
         if (!antwoord.ok) {
-          setmelding("kon geen project vinden");
+          setMelding("kon geen project vinden");
         }
       } catch (error) {
-        setmelding("kon geen verbinding maken met de server " + error.message);
+        setMelding("kon geen verbinding maken met de server " + error.message);
       }
     }
 
-    haalProjectsOp();
+    haalProjectOp();
 
     return () => {
       genegeerd = true;
     };
   }, [id]);
 
-  async function updateproject(e) {
+  async function wijzigProject(e) {
     e.preventDefault();
 
     const form = e.target;
-    const formdata = new FormData(form);
+    const formData = new FormData(form);
 
-    const titel = formdata.get("titel");
-    const beschrijving = formdata.get("beschrijving");
-    const categorie = formdata.get("categorie");
-    const datum = formdata.get("datum");
-    const githuburl = formdata.get("githuburl");
+    const titel = formData.get("titel");
+    const beschrijving = formData.get("beschrijving");
+    const categorie = formData.get("categorie");
+    const datum = formData.get("datum");
+    const gitHubUrl = formData.get("gitHubUrl");
 
     try {
       const antwoord = await updateProject(
@@ -51,20 +51,20 @@ export default function ProjectUpdate() {
         titel,
         beschrijving,
         categorie,
-        githuburl,
+        gitHubUrl,
         datum,
       );
 
       if (antwoord.ok) {
         console.log(await antwoord.json());
-        setmelding("succesvol geupdate");
+        setMelding("succesvol geupdate");
       } else if (antwoord.status === 401) {
-        setmelding(antwoord.status + ": Je moet inloggen!");
+        setMelding(antwoord.status + ": Je moet inloggen!");
       } else if (antwoord.status === 403) {
-        setmelding(antwoord.status + ": Je mag niet, inloggen!");
+        setMelding(antwoord.status + ": Je mag niet, inloggen!");
       }
     } catch (error) {
-      setmelding("kan niet fetchen: " + error.message);
+      setMelding("kan niet fetchen: " + error.message);
     }
   }
 
@@ -76,7 +76,7 @@ export default function ProjectUpdate() {
       <br></br>
       <ProjectLabels
         melding={melding}
-        methodProject={updateproject}
+        methodProject={wijzigProject}
         project={project}
       />
     </div>

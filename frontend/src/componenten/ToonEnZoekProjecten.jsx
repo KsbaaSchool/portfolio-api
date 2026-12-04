@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import Zoek from "./Zoek";
 import { useContext, createContext } from "react";
-import Getprojects from "../paginas/projects/projectenpagina";
-export const projectenlijstcontext = createContext();
+import ProjectenPagina from "../paginas/projects/ProjectenPagina";
+export const ProjectenLijstContext = createContext();
 
 export default function ToonEnZoekProjecten() {
   const [resultaat, setResultaat] = useState("");
@@ -11,9 +11,9 @@ export default function ToonEnZoekProjecten() {
     <>
       <Zoek setResultaat={setResultaat} />
 
-      <projectenlijstcontext.Provider value={resultaat}>
-        <Getprojects />
-      </projectenlijstcontext.Provider>
+      <ProjectenLijstContext.Provider value={resultaat}>
+        <ProjectenPagina />
+      </ProjectenLijstContext.Provider>
     </>
   );
 }

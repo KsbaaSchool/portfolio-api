@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { updateBlogpost, haalblogpostById } from "../../api/blogpost";
+import { updateBlogpost, haalBlogpostById } from "../../api/blogpost";
 import BlogpostLabels from "./BlogpostLabels";
 import { useParams } from "react-router";
 
 export default function BlogpostUpdate() {
-  const [melding, setmelding] = useState("");
+  const [melding, setMelding] = useState("");
   const [blogpost, setBlogpost] = useState();
 
   const { id } = useParams();
@@ -12,7 +12,7 @@ export default function BlogpostUpdate() {
     let genegeerd = false;
     async function haalBlogpostsOp() {
       try {
-        const antwoord = await haalblogpostById(id);
+        const antwoord = await haalBlogpostById(id);
 
         const blogpost = await antwoord.json();
         if (!genegeerd) {
@@ -20,10 +20,10 @@ export default function BlogpostUpdate() {
         }
 
         if (!antwoord.ok) {
-          setmelding("kon geen blogpost vinden");
+          setMelding("kon geen blogpost vinden");
         }
       } catch (error) {
-        setmelding("kon geen verbinding maken met de server " + error.message);
+        setMelding("kon geen verbinding maken met de server " + error.message);
       }
     }
 
@@ -34,29 +34,29 @@ export default function BlogpostUpdate() {
     };
   }, [id]);
 
-  async function updateblogpost(e) {
+  async function wijzigBlogpost(e) {
     e.preventDefault();
 
     const form = e.target;
-    const formdata = new FormData(form);
+    const formData = new FormData(form);
 
-    const titel = formdata.get("titel");
-    const inhoud = formdata.get("inhoud");
-    const publicatiedatum = formdata.get("publicatiedatum");
+    const titel = formData.get("titel");
+    const inhoud = formData.get("inhoud");
+    const publicatieDatum = formData.get("publicatieDatum");
 
     try {
-      const antwoord = await updateBlogpost(id, titel, inhoud, publicatiedatum);
+      const antwoord = await updateBlogpost(id, titel, inhoud, publicatieDatum);
 
       if (antwoord.ok) {
         console.log(await antwoord.json());
-        setmelding("succesvol geupdate");
+        setMelding("succesvol geupdate");
       } else if (antwoord.status === 401) {
-        setmelding(antwoord.status + ": Je moet inloggen!");
+        setMelding(antwoord.status + ": Je moet inloggen!");
       } else if (antwoord.status === 403) {
-        setmelding(antwoord.status + ": Je mag niet, inloggen!");
+        setMelding(antwoord.status + ": Je mag niet, inloggen!");
       }
     } catch (error) {
-      setmelding("kan niet fetchen: " + error.message);
+      setMelding("kan niet fetchen: " + error.message);
     }
   }
 
@@ -68,7 +68,7 @@ export default function BlogpostUpdate() {
       <br></br>
       <BlogpostLabels
         melding={melding}
-        methodBlogpost={updateblogpost}
+        methodBlogpost={wijzigBlogpost}
         blogpost={blogpost}
       />
     </div>

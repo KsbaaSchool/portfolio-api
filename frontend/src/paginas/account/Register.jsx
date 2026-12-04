@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ingelogdAScontext } from "../../context/Gebruikerscontext";
+import { IngelogdAlsContext } from "../../context/GebruikersContext";
 import { useNavigate } from "react-router";
 import { registreer } from "../../api/account";
 
@@ -8,31 +8,31 @@ export default function Register() {
   const [wachtwoord, setWachtwoord] = useState("");
   const navigate = useNavigate();
   const [komenNietOvereen, setKomenNietOvereen] = useState(false);
-  const [errormessage, setErrormessage] = useState("");
-  const [loading, setloading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   async function register(e) {
     e.preventDefault();
 
-    const formdata = new FormData(e.target);
+    const formData = new FormData(e.target);
 
-    const ww1 = formdata.get("eersteWW");
-    const ww2 = formdata.get("tweedeWW");
+    const ww1 = formData.get("eersteWW");
+    const ww2 = formData.get("tweedeWW");
 
     if (ww1 === ww2) {
       setKomenNietOvereen(false);
-      setloading(true);
+      setLoading(true);
       try {
         console.log("ik ben in de try en gefetchefd");
-        const antwoord = await registreer(formdata.get("email"), ww1);
-        setloading(false);
+        const antwoord = await registreer(formData.get("email"), ww1);
+        setLoading(false);
 
         if (antwoord.status == 400) {
-          setErrormessage(
+          setErrorMessage(
             "ongeldige invoer, minimaal 1 hoofdletter, en cijfer en vreemdetekent anders account bestaat al",
           );
         } else if (!antwoord.ok) {
-          setErrormessage(antwoord.status + " user bestaat al");
+          setErrorMessage(antwoord.status + " user bestaat al");
         } else {
           console.log("succesvol ingelogd");
 
@@ -40,7 +40,7 @@ export default function Register() {
         }
       } catch (error) {
         console.log("in de catch vriend");
-        setErrormessage(error.name);
+        setErrorMessage(error.name);
       }
     } else {
       setKomenNietOvereen(true);
@@ -64,7 +64,7 @@ export default function Register() {
         <br />
         <input type="password" id="wachtwoord2" name="tweedeWW"></input>
         <br />
-        <b style={{ color: "red" }}>{errormessage}</b>
+        <b style={{ color: "red" }}>{errorMessage}</b>
         <br></br>
         {komenNietOvereen && (
           <b style={{ color: "red" }}>Wachtwoorden komen niet overeen!!!</b>

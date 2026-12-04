@@ -14,10 +14,10 @@ export default function ProjectLabels({ methodProject, melding, project }) {
           defaultValue={project?.beschrijving}
         ></input>
         <br></br>
-        <label htmlFor="githuburl">githuburl:</label>
+        <label htmlFor="gitHubUrl">githuburl:</label>
         <input
-          id="githuburl"
-          name="githuburl"
+          id="gitHubUrl"
+          name="gitHubUrl"
           defaultValue={project?.gitHubUrl}
         ></input>
         <br></br>
