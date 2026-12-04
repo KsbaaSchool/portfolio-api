@@ -81,7 +81,18 @@ export default function ProjectDetails() {
                   "weet je 100% zeker dat je dit Blogpost wilt verwijderen??!",
                 )
               ) {
-                verwijderProject(id);
+                try {
+                  const antwoord = verwijderProject(id);
+                  if (antwoord.ok) {
+                    navigate("/");
+                  } else if (antwoord.status === 401) {
+                    setErrormessage("je moet inloggen");
+                  } else if (antwoord.status === 403) {
+                    setErrormessage("je mag niet verwijderen");
+                  }
+                } catch (error) {
+                  setErrormessage(error.message);
+                }
               }
             }}
           >

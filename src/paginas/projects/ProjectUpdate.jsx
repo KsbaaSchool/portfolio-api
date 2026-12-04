@@ -58,8 +58,10 @@ export default function ProjectUpdate() {
       if (antwoord.ok) {
         console.log(await antwoord.json());
         setmelding("succesvol geupdate");
-      } else {
-        setmelding(antwoord.status + ": er is iets fout gegaan");
+      } else if (antwoord.status === 401) {
+        setmelding(antwoord.status + ": Je moet inloggen!");
+      } else if (antwoord.status === 403) {
+        setmelding(antwoord.status + ": Je mag niet, inloggen!");
       }
     } catch (error) {
       setmelding("kan niet fetchen: " + error.message);

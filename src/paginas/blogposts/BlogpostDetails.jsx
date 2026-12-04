@@ -3,6 +3,9 @@ import { useParams } from "react-router";
 import { haalblogpostById } from "../../api/blogpost";
 import { useNavigate } from "react-router";
 import { verwijderBlogpost } from "../../api/blogpost";
+
+import { useContext } from "react";
+import { ingelogdAScontext } from "../../context/Gebruikerscontext";
 export default function BlogpostDetails() {
   const [loading, setLoading] = useState(true);
   const { id } = useParams();
@@ -76,14 +79,14 @@ export default function BlogpostDetails() {
           </button>
           <br></br>
           <button
-            onClick={() => {
+            onClick={async () => {
               if (
                 confirm(
                   "weet je 100% zeker dat je dit Blogpost wilt verwijderen??!",
                 )
               ) {
                 try {
-                  const antwoord = verwijderBlogpost(id);
+                  const antwoord = await verwijderBlogpost(id);
                   if (antwoord.ok) {
                     navigate("/");
                   } else if (antwoord.status === 401) {

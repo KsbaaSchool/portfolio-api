@@ -20,7 +20,9 @@ export default function MaakBlogpost() {
       );
 
       if (antwoord.status === 403) {
-        setmelding(antwoord.status + ": je mag hier niet zijn");
+        setmelding(antwoord.status + ": je mag dit niet doen");
+      } else if (antwoord.status === 401) {
+        setmelding(antwoord.status + " : Je bent niet ingelogd!");
       } else if (!antwoord.ok) {
         setmelding(
           antwoord.status +

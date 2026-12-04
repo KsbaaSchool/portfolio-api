@@ -18,7 +18,7 @@ export default function ProjectLabels({ methodProject, melding, project }) {
         <input
           id="githuburl"
           name="githuburl"
-          defaultValue={project?.githuburl}
+          defaultValue={project?.gitHubUrl}
         ></input>
         <br></br>
         <label htmlFor="categorie">categorie:</label>

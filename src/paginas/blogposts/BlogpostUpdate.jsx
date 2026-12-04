@@ -53,8 +53,8 @@ export default function BlogpostUpdate() {
       } else if (antwoord.status === 401) {
         setmelding(antwoord.status + ": Je moet inloggen!");
       } else if (antwoord.status === 403) {
+        setmelding(antwoord.status + ": Je mag niet, inloggen!");
       }
-      setmelding(antwoord.status + ": Je mag niet inloggen!");
     } catch (error) {
       setmelding("kan niet fetchen: " + error.message);
     }
