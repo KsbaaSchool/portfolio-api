@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function blogpostLabels({ methodBlogpost, melding, blogpost }) {
+export default function BlogpostLabels({ methodBlogpost, melding, blogpost }) {
   return (
     <div>
       <form onSubmit={methodBlogpost}>

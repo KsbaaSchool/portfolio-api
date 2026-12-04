@@ -60,6 +60,8 @@ function Getblogposts() {
     <>
       {loading && <h1 style={{ fontSize: 50 }}>AAN HET LADEN......</h1>}
 
+      <h1>{errormessage}</h1>
+
       <ul>{blogpostsasList}</ul>
       {bestaatgebruiker() && magVerwijderen() && (
         <button>VerwijderALLES</button>

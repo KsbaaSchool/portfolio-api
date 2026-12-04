@@ -28,3 +28,30 @@ export async function maakProject(
     }),
   });
 }
+
+export async function updateProject(
+  id,
+  titel,
+  beschrijving,
+  categorie,
+  githuburl,
+  datum,
+) {
+  return await fetch(`/api/Projects/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      titel: titel,
+      beschrijving: beschrijving,
+      Categorie: categorie,
+      GitHubUrl: githuburl,
+      Datum: datum,
+    }),
+  });
+}
+
+export async function verwijderProject(id) {
+  return await fetch(`/api/Projects/${id}`, {
+    method: "DELETE",
+  });
+}

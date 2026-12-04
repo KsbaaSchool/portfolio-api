@@ -20,7 +20,9 @@ export default function MaakProject() {
       );
 
       if (antwoord.status === 403) {
-        setmelding(antwoord.status + ": je mag hier niet zijn");
+        setmelding(antwoord.status + ": je mag dit niet doen");
+      } else if (antwoord.status === 401) {
+        setmelding(antwoord.status + " : Je bent niet ingelogd!");
       } else if (!antwoord.ok) {
         setmelding(
           antwoord.status +
@@ -40,19 +42,19 @@ export default function MaakProject() {
     <div>
       <form onSubmit={postProject}>
         <label htmlFor="titel">tik hier de titel van het project:</label>
-        <input name="titel"></input>
+        <input id="titel" name="titel"></input>
         <br></br>
         <label htmlFor="beschrijving">de beschrijving:</label>
-        <input name="beschrijving"></input>
+        <input id="beschrijving" name="beschrijving"></input>
         <br></br>
         <label htmlFor="Categorie">categorie:</label>
-        <input name="categorie"></input>
+        <input id="Categorie" name="categorie"></input>
         <br></br>
         <label htmlFor="GithubUrl">githuburl:</label>
-        <input name="githuburl"></input>
+        <input id="GithubUrl" name="githuburl"></input>
         <br></br>
         <label htmlFor="Datum">en de datum graag:</label>
-        <input name="datum"></input>
+        <input id="Datum" name="datum"></input>
         <br></br>
 
         <button> sumbit</button>

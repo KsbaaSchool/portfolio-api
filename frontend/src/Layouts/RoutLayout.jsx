@@ -10,7 +10,7 @@ export default function RoutLayout() {
     <div className="root-layout">
       <header>
         <nav>
-          <h1>welkom allen hiero navigeer:</h1>
+          <h1>Khalid's portfolio</h1>
           <NavLink to="/">Homepje </NavLink>
           {!gebruiker && <NavLink to="loginpagina">Login</NavLink>}
 
@@ -18,7 +18,7 @@ export default function RoutLayout() {
           <NavLink to="/maakBlogpost"> maak Blogposts aan</NavLink>
           {gebruiker && (
             <button
-              onClick={() => {
+              onClick={async () => {
                 loguit();
                 setgebruiker(null);
               }}
@@ -26,6 +26,7 @@ export default function RoutLayout() {
               LOG UIT
             </button>
           )}
+
           {!gebruiker && (
             <>
               <p>nog geen account?: </p>

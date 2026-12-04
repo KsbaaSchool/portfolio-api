@@ -55,9 +55,9 @@ export default function Register() {
         <label htmlFor="email"> tik een email in</label> <br />
         <input type="email" id="email" name="email"></input>
         <br />
-        <label htmlFor="wachtwoord"> tik een wachtwoord in</label> <br />
+        <label htmlFor="wachtwoord1"> tik een wachtwoord in</label> <br />
         <input type="password" id="wachtwoord1" name="eersteWW"></input> <br />
-        <label htmlFor="wachtwoord">
+        <label htmlFor="wachtwoord2">
           {" "}
           tik nog een keer je wachtwoord in
         </label>{" "}

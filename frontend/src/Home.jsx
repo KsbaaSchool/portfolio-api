@@ -29,8 +29,10 @@ function Home() {
 
       <p>Welkom op me react site</p>
 
+      <h2>Projecten:</h2>
       <ToonEnZoekProjecten />
 
+      <h2>Blogposts:</h2>
       <ToonEnZoekblogposts />
     </>
   );
