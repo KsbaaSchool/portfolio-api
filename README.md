@@ -42,12 +42,12 @@ Swagger is de pagina waarop je de api kan testen. Die staat op http://localhost:
 
 Zo stuur je een request:
 
-1. Klik op een route, bijvoorbeeld `POST /Account/register`.
+1. Klik op een route, bijvoorbeeld `POST /api/Account/register`.
 2. Klik op **Try it out**.
 3. Vul de JSON in.
 4. Klik op **Execute**. Onder **Server response** zie je het antwoord van de api.
 
-Log je in via `POST /Account/login`, dan bewaart je browser een cookie en stuurt die daarna zelf mee. Je blijft dus ingelogd voor de volgende requests.
+Log je in via `POST /api/Account/login`, dan bewaart je browser een cookie en stuurt die daarna zelf mee. Je blijft dus ingelogd voor de volgende requests.
 
 ## Migraties
 
@@ -69,7 +69,7 @@ Ik gebruik migraties en geen EnsureCreated, omdat ik dan later een veld kan toev
 
 De rollen Gast, Editor en Admin worden bij het opstarten aangemaakt als ze nog niet bestaan.
 
-Een gewone gebruiker maak je in Swagger met `POST /Account/register`. Die krijgt altijd de rol Gast, via de api kan je jezelf dus geen Editor of Admin maken.
+Een gewone gebruiker maak je in Swagger met `POST /api/Account/register`. Die krijgt altijd de rol Gast, via de api kan je jezelf dus geen Editor of Admin maken.
 
 Wil je iemand Editor of Admin maken, open dan SQL Server en voer deze query uit. Verander de email en de rol:
 
@@ -98,20 +98,24 @@ Log daarna opnieuw in, want je rollen staan in je cookie en die verandert niet v
 
 ## Endpoints
 
-| methode | route               | wie mag dit     |
-| ------- | ------------------- | --------------- |
-| POST    | `/Account/register` | iedereen        |
-| POST    | `/Account/login`    | iedereen        |
-| GET     | `/Projects`         | iedereen        |
-| GET     | `/Projects/{id}`    | iedereen        |
-| POST    | `/Projects`         | Editor of Admin |
-| PUT     | `/Projects/{id}`    | Editor of Admin |
-| DELETE  | `/Projects/{id}`    | Editor of Admin |
-| GET     | `/BlogPost`         | iedereen        |
-| GET     | `/BlogPost/{id}`    | iedereen        |
-| POST    | `/BlogPost`         | Editor of Admin |
-| PUT     | `/BlogPost/{id}`    | Editor of Admin |
-| DELETE  | `/BlogPost/{id}`    | Editor of Admin |
+| methode | route                       | wie mag dit     |
+| ------- | --------------------------- | --------------- |
+| POST    | `/api/Account/register`     | iedereen        |
+| POST    | `/api/Account/login`        | iedereen        |
+| POST    | `/api/Account/signout`      | ingelogd        |
+| GET     | `/api/Account/check_Account`| ingelogd        |
+| GET     | `/api/Projects`             | iedereen        |
+| GET     | `/api/Projects/{id}`        | iedereen        |
+| POST    | `/api/Projects`             | Editor of Admin |
+| PUT     | `/api/Projects/{id}`        | Editor of Admin |
+| DELETE  | `/api/Projects/{id}`        | Editor of Admin |
+| GET     | `/api/BlogPost`             | iedereen        |
+| GET     | `/api/BlogPost/{id}`        | iedereen        |
+| POST    | `/api/BlogPost`             | Editor of Admin |
+| PUT     | `/api/BlogPost/{id}`        | Editor of Admin |
+| DELETE  | `/api/BlogPost/{id}`        | Editor of Admin |
+
+Alle routes beginnen met `/api`, zodat de Vite proxy en later nginx precies weten welke requests naar de api moeten.
 
 Niet ingelogd geeft 401. Wel ingelogd maar zonder de goede rol geeft 403.
 
@@ -154,6 +158,83 @@ Een request gaat zo door de api: controller → service → `PortfolioDbContext`
 | `DTOs`               | wat de api binnenkrijgt en terugstuurt                                     |
 | `PortfolioDbContext` | de verbinding met de database, ook voor de Identity tabellen               |
 
+## Frontend (React)
+
+De React app staat in de map `frontend`. Hij is gemaakt met Vite en praat alleen met mijn eigen api, er staat geen JSON bestand met data in.
+
+### Starten
+
+Start eerst de api (zie hierboven), die draait op http://localhost:5029. Open daarna een tweede terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+`npm install` hoef je maar een keer te doen. Open daarna http://localhost:5173.
+
+### Hoe frontend, api en database samenwerken
+
+```
+browser (React, localhost:5173)
+   │  fetch("/api/Projects")
+   ▼
+Vite dev server ── proxy ──► ASP.NET Core api (localhost:5029)
+                                │  UseAuthentication leest de cookie → User
+                                │  [Authorize(Roles = "Editor,Admin")] checkt de rol
+                                ▼
+                             service → PortfolioDbContext (EF Core) → SQL Server
+```
+
+- React roept nooit zelf `localhost:5029` aan. Alle fetches gaan naar `/api/...` op dezelfde origin, en de proxy in `vite.config.js` stuurt ze door naar de api. Zo heb je geen CORS nodig en stuurt de browser de cookie gewoon mee.
+- Alle fetches staan in `src/api` (`account.js`, `projects.js`, `blogpost.js`). Componenten roepen alleen die functies aan.
+- Na het inloggen zet de api een Identity cookie. Bij het opstarten en na een F5 vraagt `App.jsx` via `GET /api/Account/check_Account` wie er ingelogd is en welke rollen die heeft. Dat staat in een context, zodat elke pagina het kan gebruiken.
+- Er staat geen wachtwoord, token of sleutel in de frontend of in localStorage. De cookie is HttpOnly, dus JavaScript kan hem niet lezen.
+- De knoppen voor beheer laten zien wat je mag, maar de echte controle doet de api. Niet ingelogd geeft 401, ingelogd als Gast geeft 403.
+
+### Mappen
+
+| map              | wat staat erin                                         |
+| ---------------- | ------------------------------------------------------ |
+| `src/api`        | alle fetch functies                                    |
+| `src/paginas`    | de pagina's per onderdeel: account, projects, blogposts |
+| `src/componenten`| herbruikbare stukken zoals de zoekbalk                 |
+| `src/context`    | de context met de ingelogde gebruiker                  |
+| `src/Layouts`    | de layout met navigatie                                |
+
+### Testrollen
+
+Maak via de site of Swagger een account. Die is Gast. Maak er met de SQL query bij [Gebruikers en rollen](#gebruikers-en-rollen) een Editor en een Admin van, en log daarna opnieuw in.
+
+## Cookies en CSRF voor later (deployment)
+
+Lokaal werkt alles via de proxy op één origin. Bij het online zetten moeten deze dingen goed staan:
+
+- **Secure:** de cookie mag alleen over https. Lokaal draai ik op http, online moet het https zijn.
+- **HttpOnly:** staat standaard aan bij Identity, laten zo.
+- **SameSite:** zolang frontend en api op hetzelfde domein staan (bijvoorbeeld nginx die `/api` doorstuurt) kan dit `Lax` of `Strict` blijven. Staan ze op verschillende domeinen, dan heb je `SameSite=None` met `Secure` nodig, en dan wordt CSRF belangrijker.
+- **401 en 403 in plaats van redirect:** Identity stuurt standaard een redirect naar een loginpagina. Voor een api wil je met `ConfigureApplicationCookie` instellen dat hij gewoon 401 of 403 teruggeeft.
+- **CSRF:** omdat de browser de cookie automatisch meestuurt, kan een andere site proberen een POST namens jou te doen. Dat los je op met een antiforgery token dat React meestuurt in een header (bijvoorbeeld `X-CSRF-TOKEN`) en dat de api controleert.
+
+## Uitvoer van de build en de tests
+
+`npm run build` in `frontend`:
+
+```
+✓ 115 modules transformed.
+dist/index.html                   0.47 kB │ gzip:   0.30 kB
+dist/assets/index-DvCbDl2P.css    4.51 kB │ gzip:   1.57 kB
+dist/assets/index-D6xH8FLz.js   332.66 kB │ gzip: 102.85 kB
+✓ built in 257ms
+```
+
+`dotnet test` in de bovenste map:
+
+```
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 6 s - EersteWebNetApplicatie.Tests.dll (net10.0)
+```
+
 ## Mijn keuzes
 
 **Controllers en geen Minimal API:** Daar zijn we in les 5 mee begonnen en zo begrijp ik het het beste. Alles van projecten staat bij elkaar in `ProjectsController` en alles van blogposts in `BlogPostController`.
@@ -168,4 +249,4 @@ Een request gaat zo door de api: controller → service → `PortfolioDbContext`
 
 **Cookies:** Na het inloggen krijg je een cookie en die stuurt de browser daarna zelf mee. Zo weet de api bij elk request wie je bent. Identity, het loginsysteem van ASP.NET Core, slaat wachtwoorden gehasht op.
 
-**AI:** Ik heb Claude gebruikt om deze readme zo mooi op te zetten
+**AI:** Ik heb Claude gebruikt om deze readme op te zetten, voor uitleg en voor de CSS van de frontend. De code van de api en de React app heb ik zelf geschreven.
