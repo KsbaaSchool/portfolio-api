@@ -11,7 +11,7 @@ function Home() {
   const { gebruiker } = useContext(ingelogdAScontext);
 
   function toonRol() {
-    if (gebruiker === null) return "LOGIN!!!";
+    if (gebruiker === null) return "JE MOET INLOGGEN!";
     switch (true) {
       case gebruiker.usersrol.includes("Admin"):
         return "Admin";

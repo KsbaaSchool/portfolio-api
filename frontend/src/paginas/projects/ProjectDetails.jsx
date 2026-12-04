@@ -75,14 +75,14 @@ export default function ProjectDetails() {
           </button>
           <br></br>
           <button
-            onClick={() => {
+            onClick={async () => {
               if (
                 confirm(
                   "weet je 100% zeker dat je dit Blogpost wilt verwijderen??!",
                 )
               ) {
                 try {
-                  const antwoord = verwijderProject(id);
+                  const antwoord = await verwijderProject(id);
                   if (antwoord.ok) {
                     navigate("/");
                   } else if (antwoord.status === 401) {
