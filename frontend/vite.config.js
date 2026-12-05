@@ -9,6 +9,7 @@ export default defineConfig({
       "/api/Projects": "http://localhost:5029",
       "/api/Account": "http://localhost:5029",
       "/api/BlogPost": "http://localhost:5029",
+      "/api/Security": "http://localhost:5029",
     },
   },
 });
