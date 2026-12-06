@@ -43,6 +43,8 @@ jobs:
         run: sleep 20
       - name: EF-tool installeren
         run: dotnet tool install --global dotnet-ef --version 10.*
+      - name: Pakketten ophalen
+        run: dotnet restore EersteWebNetApplicatie.slnx
       - name: Testdatabase klaarzetten
         run: dotnet ef database update --project EersteWebNetApplicatie
       - name: Bestaande xUnit-tests
