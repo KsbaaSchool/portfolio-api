@@ -28,7 +28,7 @@ namespace EersteWebNetApplicatie.Tests
             //of like watkan en mag in constructor alvast
             // hoe compacter makkelijk kunnen gedaan
 
-            client = factory.CreateClient();
+            client = factory.MaakClient();
 
             this.factory = factory;
 
@@ -80,7 +80,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient editor = await factory.GetClient("Editor");
 
-            HttpClient geenloginClient = factory.CreateClient();
+            HttpClient geenloginClient = factory.MaakClient();
 
             HttpResponseMessage responseproject = await editor.PostAsJsonAsync("/api/Projects", new ProjectRequestDTO
             {

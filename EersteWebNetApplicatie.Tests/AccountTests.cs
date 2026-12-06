@@ -16,7 +16,7 @@ namespace EersteWebNetApplicatie.Tests
         public AccountTests(TestFactory factory)
         {
 
-            client = factory.CreateClient();
+            client = factory.MaakClient();
             this.factory = factory;
         }
 

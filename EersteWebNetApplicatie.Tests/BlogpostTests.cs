@@ -15,7 +15,7 @@ namespace EersteWebNetApplicatie.Tests
 
         public BlogpostTests(TestFactory factory) {
 
-            client = factory.CreateClient();
+            client = factory.MaakClient();
 
             this.factory = factory;
 
@@ -65,7 +65,7 @@ namespace EersteWebNetApplicatie.Tests
 
             HttpClient editor = await factory.GetClient("Editor");
 
-            HttpClient geenloginClient = factory.CreateClient();
+            HttpClient geenloginClient = factory.MaakClient();
 
             HttpResponseMessage responseBlogpost = await editor.PostAsJsonAsync("/api/BlogPost", new BlogPostRequestDTO
             {
