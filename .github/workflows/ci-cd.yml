@@ -116,7 +116,7 @@ jobs:
       - name: Nieuwe API-versie
         run: |
           az containerapp ingress enable -g "$RESOURCE_GROUP" -n "$API_APP" \
-            --type internal --target-port 8080 --transport auto --output none
+            --type external --target-port 8080 --transport auto --output none
           az containerapp update -g "$RESOURCE_GROUP" -n "$API_APP" \
             --image "$ACR_LOGIN_SERVER/portfolio-api:$GITHUB_SHA" --output none
       - name: Nieuwe frontend-versie
