@@ -4,7 +4,107 @@
 
 De backend van mijn portfoliosite, gemaakt met ASP.NET Core (.NET 10), EF Core, Identity en SQL Server. Iedereen kan projecten en blogposts bekijken. Alleen een Editor of Admin kan ze aanmaken, wijzigen en verwijderen.
 
-## wat je nodig hebt
+Online: https://portfolio-web.lemonsand-529004ab.francecentral.azurecontainerapps.io
+
+## Starten met Docker (aanrader)
+
+Hiermee draaien frontend, api en database samen in drie containers. Je hebt alleen **Docker Desktop** nodig.
+
+| service | wat                                             | adres                        |
+| ------- | ----------------------------------------------- | ---------------------------- |
+| `web`   | nginx met de React-build, stuurt `/api` door    | http://127.0.0.1:8080        |
+| `api`   | ASP.NET Core api                                | alleen binnen Docker (`api:8080`) |
+| `db`    | SQL Server 2022, data in volume `portfolio-data`| `127.0.0.1,14330` vanaf je pc |
+
+### 1. Configuratie invullen
+
+Kopieer `.env.example` naar `.env` en vul een eigen SQL-wachtwoord in. `.env` staat in `.gitignore`, dus je wachtwoord komt nooit in git.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 2. Starten
+
+In de bovenste map (waar `compose.yaml` staat):
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Je moet drie services zien met status `Up`.
+
+### 3. Migraties toepassen (eenmalig)
+
+De database in de container is de eerste keer leeg. Voer de migraties uit vanaf je pc. Gebruik `127.0.0.1` en niet `localhost`, anders probeert Windows het via IPv6 en krijg je een timeout.
+
+```bash
+dotnet restore
+dotnet ef database update --project EersteWebNetApplicatie --connection "Server=127.0.0.1,14330;Database=PortfolioDb;User Id=sa;Password=JOUW_WACHTWOORD_UIT_ENV;TrustServerCertificate=True"
+```
+
+Open daarna http://127.0.0.1:8080.
+
+### Stoppen en data bewaren
+
+```bash
+docker compose down      # containers weg, data blijft in het volume
+docker compose up -d     # alles staat er weer
+docker compose down -v   # LET OP: -v gooit ook het volume en dus al je data weg
+```
+
+### Testrollen
+
+Registreer een account via de site (die is Gast) en maak er een Editor of Admin van met de SQL-query bij [Gebruikers en rollen](#gebruikers-en-rollen). In de Docker-database kan dat zo:
+
+```bash
+docker compose exec db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "JOUW_WACHTWOORD_UIT_ENV" -C -d PortfolioDb -Q "INSERT INTO AspNetUserRoles (UserId, RoleId) SELECT u.Id, r.Id FROM AspNetUsers u, AspNetRoles r WHERE u.UserName = 'user@example.com' AND r.Name = 'Admin'"
+```
+
+Log daarna opnieuw in.
+
+## Online: GitHub Actions en Azure
+
+### Wat er draait
+
+| onderdeel                     | Azure-dienst                          |
+| ----------------------------- | ------------------------------------- |
+| images `portfolio-api` en `portfolio-web` | Azure Container Registry `portfolioacr20702` |
+| `portfolio-web` (nginx + React) | Azure Container App, HTTPS-ingress  |
+| `portfolio-api`               | Azure Container App, HTTPS-ingress    |
+| database `PortfolioDb`        | Azure SQL Database (beheerd)          |
+
+De connection string staat als secret `db-connection` in de Container App van de api, niet in de repo. Web vindt de api via de omgevingsvariabele `API_ORIGIN`.
+
+### Opnieuw publiceren
+
+Push naar `main` (of start de workflow handmatig bij **Actions → Portfolio CI en CD → Run workflow**). De workflow `.github/workflows/ci-cd.yml` doet dan:
+
+1. **verify**: de xUnit-tests tegen een SQL Server-container en `npm run build`. Faalt er iets, dan stopt alles hier en wordt er niks gepubliceerd.
+2. **publish**: bouwt de twee images en pusht ze naar de registry, met de commit-SHA als tag.
+3. **deploy**: zet de nieuwe images in de twee Container Apps. De URL staat daarna in de Summary van de run.
+
+Het testproject zit in geen van de images.
+
+De workflow logt in bij Azure met OIDC (een managed identity met federated credential), dus er staat geen wachtwoord in GitHub. De waarden staan als variables in de GitHub-environment `azure`: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `RESOURCE_GROUP`, `ACR_NAME`, `ACR_LOGIN_SERVER`, `API_APP` en `WEB_APP`.
+
+### Database op Azure inrichten
+
+De workflow voert geen migraties uit. Dat doe je handmatig vanaf je pc, eenmalig en na elke nieuwe migratie:
+
+1. Azure Portal → SQL server → **Networking** → **Add your client IPv4 address** → Save. Zet daar ook **Allow Azure services** aan, anders kan de api niet bij de database.
+2. Voer de migraties uit (enkele aanhalingstekens in PowerShell, dan blijft het wachtwoord heel):
+
+```powershell
+dotnet ef database update --project EersteWebNetApplicatie --connection 'Server=tcp:portfolio-sql-20702.database.windows.net,1433;Initial Catalog=PortfolioDb;User ID=portfolioadmin;Password=JOUW_SQL_WACHTWOORD;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;'
+```
+
+De Azure-database begint leeg. De rollen maakt de api zelf aan bij het opstarten. Een Admin maak je met dezelfde query als bij [Gebruikers en rollen](#gebruikers-en-rollen), via **Query editor** van de database in de Azure Portal.
+
+## Lokaal zonder Docker
+
+### wat je nodig hebt
 
 - .NET 10 SDK
 - SQL Server op localhost
@@ -16,7 +116,7 @@ dotnet tool install --global dotnet-ef
 
 De packages haalt `dotnet run` zelf op. De connection string staat in `appsettings.json`, daar staat geen wachtwoord in omdat je inlogt met je Windows account.
 
-## Starten
+### Starten
 
 Let op dat je in de goede map zit. Je moet twee keer de projectnaam zien, dus `EersteWebNetApplicatie\EersteWebNetApplicatie`. Zie je hem maar een keer, doe dan eerst:
 
@@ -207,9 +307,14 @@ Vite dev server ── proxy ──► ASP.NET Core api (localhost:5029)
 
 Maak via de site of Swagger een account. Die is Gast. Maak er met de SQL query bij [Gebruikers en rollen](#gebruikers-en-rollen) een Editor en een Admin van, en log daarna opnieuw in.
 
-## Cookies en CSRF voor later (deployment)
+## Cookies en CSRF
 
-Lokaal werkt alles via de proxy op één origin. Bij het online zetten moeten deze dingen goed staan:
+Lokaal (Vite-proxy) en online (nginx) staan frontend en api op één origin. Dit staat nu zo ingesteld:
+
+- De auth-cookie en de antiforgery-cookie (`Portfolio.Antiforgery`) zijn HttpOnly, SameSite=Lax en buiten Development altijd Secure.
+- Elke POST, PUT en DELETE heeft een antiforgery token nodig. React haalt het op via `GET /api/security/csrf` (`src/api/csrf.js`) en stuurt het mee in de header `X-CSRF-TOKEN`. Zonder token geeft de api 400.
+
+Waarom dit nodig was:
 
 - **Secure:** de cookie mag alleen over https. Lokaal draai ik op http, online moet het https zijn.
 - **HttpOnly:** staat standaard aan bij Identity, laten zo.
