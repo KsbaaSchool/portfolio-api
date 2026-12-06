@@ -63,9 +63,6 @@ function BlogpostsPagina() {
       <h1>{errorMessage}</h1>
 
       <ul>{blogpostsAlsLijst}</ul>
-      {bestaatGebruiker() && magVerwijderen() && (
-        <button>VerwijderALLES</button>
-      )}
     </>
   );
 }
