@@ -1,3 +1,5 @@
+import haalCsrfTokenOp from "./csrf";
+
 export default async function haalProjectenOp() {
   const antwoord = await fetch("/api/Projects");
   const jsonLijstje = await antwoord.json();
@@ -16,9 +18,10 @@ export async function maakProject(
   gitHubUrl,
   datum,
 ) {
+  const token = await haalCsrfTokenOp();
   return await fetch(`/api/Projects`, {
     method: "Post",
-    headers: { "Content-Type": "application/json" },
+    headers: { "X-CSRF-TOKEN": token, "Content-Type": "application/json" },
     body: JSON.stringify({
       titel: titel,
       beschrijving: beschrijving,
@@ -37,9 +40,10 @@ export async function updateProject(
   gitHubUrl,
   datum,
 ) {
+  const token = await haalCsrfTokenOp();
   return await fetch(`/api/Projects/${id}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    headers: { "X-CSRF-TOKEN": token, "Content-Type": "application/json" },
     body: JSON.stringify({
       titel: titel,
       beschrijving: beschrijving,
@@ -51,7 +55,9 @@ export async function updateProject(
 }
 
 export async function verwijderProject(id) {
+  const token = await haalCsrfTokenOp();
   return await fetch(`/api/Projects/${id}`, {
     method: "DELETE",
+    headers: { "X-CSRF-TOKEN": token },
   });
 }

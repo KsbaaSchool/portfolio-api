@@ -84,8 +84,7 @@ namespace EersteWebNetApplicatie.Controllers
 
             BlogPostResponseDTO? _blogpost = await service.UpdateBlogpost(id, blogpost);
 
-
-
+            
 
             if (_blogpost == null) { return NotFound();  } else { 
 

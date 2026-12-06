@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http.Json;
 using System.Text;
+using Microsoft.AspNetCore.Mvc.Testing.Handlers;
 
 namespace EersteWebNetApplicatie.Tests
 {
@@ -22,7 +23,10 @@ namespace EersteWebNetApplicatie.Tests
         
 
          }
-
+        public HttpClient MaakClient()
+        {
+            return CreateDefaultClient(new Uri("https://localhost"), new KaartjesHandler(), new CookieContainerHandler());
+        }
 
 
         public async Task<HttpClient> GetClient(String rolnaam) {
@@ -31,7 +35,7 @@ namespace EersteWebNetApplicatie.Tests
             String email = Guid.NewGuid() + "@test.nl";
             String wachtwoord = "Asd1." + Guid.NewGuid();
 
-            HttpClient client = CreateClient();
+            HttpClient client = MaakClient();
 
             HttpResponseMessage registratie = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = wachtwoord });
 
