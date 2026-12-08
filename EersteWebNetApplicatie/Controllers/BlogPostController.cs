@@ -45,7 +45,7 @@ namespace EersteWebNetApplicatie.Controllers
 
         }
 
-        [Authorize(Roles = "Admin,Editor")]
+        [Authorize(Policy = "MagSchrijven")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<List<BlogPostResponseDTO>>> DeleteById(int id) {
 
@@ -57,7 +57,7 @@ namespace EersteWebNetApplicatie.Controllers
         }
 
 
-        [Authorize (Roles = "Admin,Editor")]
+        [Authorize(Policy = "MagSchrijven")]
         [HttpPost]
 
         public async Task<ActionResult<BlogPostResponseDTO>> CreateNewBlogpost(BlogPostRequestDTO blogpost) {
@@ -76,7 +76,7 @@ namespace EersteWebNetApplicatie.Controllers
         }
 
 
-        [Authorize (Roles = ("Admin, Editor"))]
+        [Authorize(Policy = "MagSchrijven")]
         [HttpPut("{id}")]
 
         public async Task<ActionResult<BlogPostResponseDTO>> UpdateBlogpost(int id, BlogPostRequestDTO blogpost) {

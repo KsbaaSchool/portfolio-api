@@ -57,7 +57,7 @@ namespace EersteWebNetApplicatie.Controllers
         }
         
         
-        [Authorize(Roles = "Admin,Editor")]
+        [Authorize(Policy = "MagSchrijven")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<List<ProjectResponseDTO>>> DeleteProjectById(int id) {
 
@@ -73,7 +73,7 @@ namespace EersteWebNetApplicatie.Controllers
 
 
         
-        [Authorize(Roles = "Admin,Editor")]
+        [Authorize(Policy = "MagSchrijven")]
         [HttpPost]
 
         public async Task<ActionResult<ProjectResponseDTO>> CreateNewProject(ProjectRequestDTO project)
@@ -88,7 +88,7 @@ namespace EersteWebNetApplicatie.Controllers
         }
 
         
-        [Authorize(Roles = "Admin,Editor")]
+        [Authorize(Policy = "MagSchrijven")]
         [HttpPut("{id}")]
 
         public async Task<ActionResult<ProjectResponseDTO>> UpdateProjectById(int id, ProjectRequestDTO project) {

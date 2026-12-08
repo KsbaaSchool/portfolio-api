@@ -37,6 +37,18 @@ namespace EersteWebNetApplicatie.Tests
 
 
         [Fact]
+        public async Task Registreer_MetTeZwakWachtwoord_Geeft400()
+        {
+            String email = Guid.NewGuid() + "@test.nl";
+
+            // 9 tekens en geen speciaal teken, dus te zwak volgens de regels in Program.cs
+            HttpResponseMessage registerResponse = await client.PostAsJsonAsync("/api/Account/register", new RegisterDTO { email = email, wachtwoord = "Abcdefgh1" });
+
+            Assert.Equal(HttpStatusCode.BadRequest, registerResponse.StatusCode);
+        }
+
+
+        [Fact]
         public async Task Registreer_MetOngeldigeEmail_Geeft400()
         {
 
