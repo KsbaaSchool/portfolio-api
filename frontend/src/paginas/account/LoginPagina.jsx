@@ -21,9 +21,6 @@ export default function LoginPagina() {
       if (!antwoord.ok) {
         setLoading(false);
 
-        // 401: email of wachtwoord klopt niet (de api zegt expres niet welke van de twee)
-        // 400: een veld is leeg of het email is ongeldig
-        // de rest (bv 503): de server slaapt of doet het even niet
         if (antwoord.status == 401) {
           setFoutmelding("VERKEERDE EMAIL OF WACHTWOORD");
         } else if (antwoord.status == 400) {

@@ -57,7 +57,6 @@ jobs:
    
   publish:
     needs: verify
-    # Zet deze repositoryvariabele pas op true na de stappen in docs/AZURE_STAPPEN.md.
     if: vars.ENABLE_AZURE_DEPLOYMENT == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: azure

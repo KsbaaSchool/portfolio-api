@@ -3,7 +3,6 @@ import { IngelogdAlsContext } from "../../context/GebruikersContext";
 import { useNavigate } from "react-router";
 import { registreer } from "../../api/account";
 
-// de api stuurt per regel die fout gaat een code terug, hier zet ik die om naar nederlands
 const vertaling = {
   PasswordTooShort: "je wachtwoord moet minimaal 10 tekens zijn",
   PasswordRequiresUniqueChars: "je wachtwoord moet minimaal 5 verschillende tekens hebben",
@@ -18,24 +17,20 @@ const vertaling = {
 };
 
 async function leesFoutmeldingen(antwoord) {
-  try {
-    const data = await antwoord.json();
+  const data = await antwoord.json();
 
-    // fout van identity: een lijst met { code, description }
-    if (Array.isArray(data)) {
-      const meldingen = data.map((fout) => vertaling[fout.code] ?? fout.description);
-      // DuplicateUserName en DuplicateEmail geven dezelfde tekst, dus dubbele eruit
-      return [...new Set(meldingen)];
-    }
-
-    // fout van de DTO ([Required], [EmailAddress]): { errors: { email: [...], wachtwoord: [...] } }
-    if (data.errors) {
-      return Object.values(data.errors).flat();
-    }
-  } catch {
-    // geen json terug gekregen, dan valt hij door naar de melding hieronder
+  if (data.errors) {
+    return Object.values(data.errors).flat();
   }
-  return ["ongeldige invoer"];
+
+  const meldingen = [];
+  for (const fout of data) {
+    const melding = vertaling[fout.code] || fout.description;
+    if (!meldingen.includes(melding)) {
+      meldingen.push(melding);
+    }
+  }
+  return meldingen;
 }
 
 export default function Register() {
