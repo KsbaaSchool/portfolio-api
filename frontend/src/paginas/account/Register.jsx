@@ -3,19 +3,6 @@ import { IngelogdAlsContext } from "../../context/GebruikersContext";
 import { useNavigate } from "react-router";
 import { registreer } from "../../api/account";
 
-const vertaling = {
-  PasswordTooShort: "je wachtwoord moet minimaal 10 tekens zijn",
-  PasswordRequiresUniqueChars: "je wachtwoord moet minimaal 5 verschillende tekens hebben",
-  PasswordRequiresDigit: "je wachtwoord mist een cijfer (0-9)",
-  PasswordRequiresUpper: "je wachtwoord mist een hoofdletter (A-Z)",
-  PasswordRequiresLower: "je wachtwoord mist een kleine letter (a-z)",
-  PasswordRequiresNonAlphanumeric: "je wachtwoord mist een vreemd teken, zoals ! ? of .",
-  DuplicateUserName: "er bestaat al een account met dit email",
-  DuplicateEmail: "er bestaat al een account met dit email",
-  InvalidUserName: "dit is geen geldig email",
-  InvalidEmail: "dit is geen geldig email",
-};
-
 async function leesFoutmeldingen(antwoord) {
   const data = await antwoord.json();
 
@@ -23,14 +10,7 @@ async function leesFoutmeldingen(antwoord) {
     return Object.values(data.errors).flat();
   }
 
-  const meldingen = [];
-  for (const fout of data) {
-    const melding = vertaling[fout.code] || fout.description;
-    if (!meldingen.includes(melding)) {
-      meldingen.push(melding);
-    }
-  }
-  return meldingen;
+  return data.map((fout) => fout.description);
 }
 
 export default function Register() {
