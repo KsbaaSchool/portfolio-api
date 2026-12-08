@@ -8,7 +8,7 @@ export default function LoginPagina() {
 
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [foutmelding, setFoutmelding] = useState(false);
+  const [foutmelding, setFoutmelding] = useState("");
   const [email, setEmail] = useState("");
   const [wachtwoord, setWachtwoord] = useState("");
 
@@ -21,7 +21,18 @@ export default function LoginPagina() {
       if (!antwoord.ok) {
         setLoading(false);
 
-        setFoutmelding(true);
+        // 401: email of wachtwoord klopt niet (de api zegt expres niet welke van de twee)
+        // 400: een veld is leeg of het email is ongeldig
+        // de rest (bv 503): de server slaapt of doet het even niet
+        if (antwoord.status == 401) {
+          setFoutmelding("VERKEERDE EMAIL OF WACHTWOORD");
+        } else if (antwoord.status == 400) {
+          setFoutmelding("vul een geldig email en een wachtwoord in");
+        } else {
+          setFoutmelding(
+            antwoord.status + ": de server doet het even niet, probeer het over 20 seconden opnieuw",
+          );
+        }
       } else {
         await checkDitAccount();
 
@@ -63,7 +74,7 @@ export default function LoginPagina() {
         <button> COME LOGIN</button>
       </form>
 
-      {foutmelding && <p>VERKEERDE EMAIL OF WACHTWOORD</p>}
+      {foutmelding && <p>{foutmelding}</p>}
     </div>
   );
 }

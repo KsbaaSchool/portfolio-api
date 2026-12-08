@@ -3,12 +3,48 @@ import { IngelogdAlsContext } from "../../context/GebruikersContext";
 import { useNavigate } from "react-router";
 import { registreer } from "../../api/account";
 
+// de api stuurt per regel die fout gaat een code terug, hier zet ik die om naar nederlands
+const vertaling = {
+  PasswordTooShort: "je wachtwoord moet minimaal 10 tekens zijn",
+  PasswordRequiresUniqueChars: "je wachtwoord moet minimaal 5 verschillende tekens hebben",
+  PasswordRequiresDigit: "je wachtwoord mist een cijfer (0-9)",
+  PasswordRequiresUpper: "je wachtwoord mist een hoofdletter (A-Z)",
+  PasswordRequiresLower: "je wachtwoord mist een kleine letter (a-z)",
+  PasswordRequiresNonAlphanumeric: "je wachtwoord mist een vreemd teken, zoals ! ? of .",
+  DuplicateUserName: "er bestaat al een account met dit email",
+  DuplicateEmail: "er bestaat al een account met dit email",
+  InvalidUserName: "dit is geen geldig email",
+  InvalidEmail: "dit is geen geldig email",
+};
+
+async function leesFoutmeldingen(antwoord) {
+  try {
+    const data = await antwoord.json();
+
+    // fout van identity: een lijst met { code, description }
+    if (Array.isArray(data)) {
+      const meldingen = data.map((fout) => vertaling[fout.code] ?? fout.description);
+      // DuplicateUserName en DuplicateEmail geven dezelfde tekst, dus dubbele eruit
+      return [...new Set(meldingen)];
+    }
+
+    // fout van de DTO ([Required], [EmailAddress]): { errors: { email: [...], wachtwoord: [...] } }
+    if (data.errors) {
+      return Object.values(data.errors).flat();
+    }
+  } catch {
+    // geen json terug gekregen, dan valt hij door naar de melding hieronder
+  }
+  return ["ongeldige invoer"];
+}
+
 export default function Register() {
   const [eersteWW, setEersteWW] = useState("");
   const [wachtwoord, setWachtwoord] = useState("");
   const navigate = useNavigate();
   const [komenNietOvereen, setKomenNietOvereen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [foutmeldingen, setFoutmeldingen] = useState([]);
   const [loading, setLoading] = useState(false);
 
   async function register(e) {
@@ -26,13 +62,15 @@ export default function Register() {
         console.log("ik ben in de try en gefetchefd");
         const antwoord = await registreer(formData.get("email"), ww1);
         setLoading(false);
+        setErrorMessage("");
+        setFoutmeldingen([]);
 
         if (antwoord.status == 400) {
-          setErrorMessage(
-            "ongeldige invoer, minimaal 1 hoofdletter, en cijfer en vreemdetekent anders account bestaat al",
-          );
+          setFoutmeldingen(await leesFoutmeldingen(antwoord));
         } else if (!antwoord.ok) {
-          setErrorMessage(antwoord.status + " user bestaat al");
+          setErrorMessage(
+            antwoord.status + ": de server doet het even niet, probeer het over 20 seconden opnieuw",
+          );
         } else {
           console.log("succesvol ingelogd");
 
@@ -65,6 +103,13 @@ export default function Register() {
         <input type="password" id="wachtwoord2" name="tweedeWW"></input>
         <br />
         <b style={{ color: "red" }}>{errorMessage}</b>
+        {foutmeldingen.length > 0 && (
+          <ul style={{ color: "red" }}>
+            {foutmeldingen.map((melding) => (
+              <li key={melding}>{melding}</li>
+            ))}
+          </ul>
+        )}
         <br></br>
         {komenNietOvereen && (
           <b style={{ color: "red" }}>Wachtwoorden komen niet overeen!!!</b>
